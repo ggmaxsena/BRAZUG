@@ -111,13 +111,13 @@
               <p class="brazug-announcement-greeting">LOK'TAR OGAR, BRAZUGUERS! ⚔️</p>
 
               <p class="brazug-announcement-text">
-                Nossa comunidade continua crescendo e a BRAZUG está próxima de atingir o limite de
-                <strong>1.000 personagens</strong> permitido pelo jogo!
+                Nossa comunidade continua crescendo! A BRAZUG atingiu o limite de
+                <strong>1.000 personagens</strong> permitido pelo jogo e a BRAZUG II está quase lá.
               </p>
 
               <p class="brazug-announcement-text">
                 Para continuar recebendo novos membros, anunciamos a criação da <strong>BRAZUG II</strong>, nossa
-                primeira guilda de apoio.
+                primeira guilda de apoio, e agora também da <strong>BRAZUG LIL</strong>, que se junta à família BRAZUG.
               </p>
 
               <h3 class="brazug-announcement-title">📜 Como funcionará?</h3>
@@ -125,6 +125,10 @@
                 <li>
                   <strong>BRAZUG II:</strong> receberá os novos jogadores quando a guilda principal atingir sua
                   capacidade máxima.
+                </li>
+                <li>
+                  <strong>BRAZUG LIL:</strong> nova guilda da comunidade, com o mesmo Discord, eventos e atividades
+                  da BRAZUG.
                 </li>
                 <li>
                   <strong>Migração:</strong> conforme o fluxo de novos membros estabilizar e forem liberadas vagas pela
@@ -139,8 +143,8 @@
 
               <p class="brazug-announcement-emphasis">⚔️ IMPORTANTE</p>
               <p class="brazug-announcement-text">
-                A <strong>BRAZUG</strong> e a <strong>BRAZUG II</strong> fazem parte da mesma comunidade! Todos
-                continuarão compartilhando nosso Discord, eventos, raids e atividades.
+                A <strong>BRAZUG</strong>, a <strong>BRAZUG II</strong> e a <strong>BRAZUG LIL</strong> fazem parte da
+                mesma comunidade! Todos continuarão compartilhando nosso Discord, eventos, raids e atividades.
               </p>
               <p class="brazug-announcement-text">
                 Podem existir várias guildas no jogo, mas a <strong>BRAZUG é uma só!</strong>
@@ -236,7 +240,7 @@
       <!-- ESTATÍSTICAS DA GUILDA -->
       <section id="guild-stats" class="guild-stats-section">
         <h2 class="section-title guild-stats-title">A Nossa Força</h2>
-        <span class="tag tag-forever guild-stats-tag">Guildas BRAZUG &amp; BRAZUG II — WoW Forever</span>
+        <span class="tag tag-forever guild-stats-tag">Guildas BRAZUG, BRAZUG II &amp; BRAZUG LIL — WoW Forever</span>
         <div class="guild-stats-body">
           <!-- Online no Discord -->
           <div class="guild-stat guild-stat--discord">
@@ -263,7 +267,7 @@
             <span class="guild-stat-label">Membros no WoW Forever</span>
           </div>
 
-          <p id="guild-forever-breakdown" class="guild-stats-breakdown">BRAZUG — • BRAZUG II —</p>
+          <p id="guild-forever-breakdown" class="guild-stats-breakdown">BRAZUG — • BRAZUG II — • BRAZUG LIL —</p>
           <p class="guild-stats-site"><span id="guild-site-count">—</span> aventureiros cadastrados no site</p>
           <p id="guild-stats-updated" class="guild-stats-updated"></p>
           <p id="guild-stats-error" class="guild-stats-error"></p>
@@ -341,7 +345,7 @@
         if (btn) btn.disabled = true;
 
         const jsonFetch = (url) =>
-          fetch(url).then((res) => {
+          fetch(url, { cache: 'no-store' }).then((res) => {
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             return res.json();
           });

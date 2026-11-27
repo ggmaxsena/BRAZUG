@@ -341,6 +341,75 @@
   height: 100% !important;
 }
 
+/* Funil do relatório de patrocínio */
+.sponsor-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.sponsor-funnel-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.sponsor-funnel-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--funnel-width, 0%);
+  background: linear-gradient(90deg, rgba(196, 30, 58, 0.55), rgba(247, 193, 77, 0.12));
+  pointer-events: none;
+}
+
+.sponsor-funnel-step > * {
+  position: relative;
+  z-index: 1;
+}
+
+.sponsor-funnel-step span {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.sponsor-funnel-step strong {
+  color: var(--gold);
+  font-family: "Cinzel", serif;
+  font-size: 18px;
+}
+
+.sponsor-funnel-step small {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.sponsor-funnel-step.pending {
+  border-style: dashed;
+  opacity: 0.8;
+}
+
+.sponsor-funnel-step.pending::before {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sponsor-funnel-note {
+  margin: 10px 0 0;
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 /* Horizontal bars */
 .bar-list {
   display: flex;
@@ -585,6 +654,13 @@
   color: var(--text-muted);
   font-size: 12px;
   line-height: 1.55;
+}
+
+.pdf-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
 }
 
 /* Login */

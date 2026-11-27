@@ -766,7 +766,196 @@
 
     .core-group-link:hover { filter: brightness(1.12); color: #fff; }
 
+    /* ── RAIDS, ESCALADOS E CALENDÁRIO (Core do Velho) ── */
+    .core-raids-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 18px;
+      margin: 26px 0;
+      align-items: start;
+    }
+
+    .core-raid-list-title {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .core-raid-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .core-raid-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--core-border);
+      border-radius: 8px;
+      color: var(--core-text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .core-raid-row:hover,
+    .core-raid-row.active {
+      border-color: var(--gold);
+      background: rgba(196, 30, 58, 0.18);
+    }
+
+    .core-raid-name {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    .core-raid-meta { display: block; font-size: 11px; color: var(--core-muted); margin-top: 2px; }
+    .core-raid-counts { font-size: 11px; color: var(--core-muted); white-space: nowrap; text-align: right; }
+    .core-raid-counts strong { color: var(--core-text); }
+
+    .core-raid-panel {
+      background: var(--core-panel);
+      border: 1px solid var(--core-border);
+      border-radius: 10px;
+      padding: 18px;
+      min-height: 240px;
+    }
+
+    .core-raid-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .core-raid-panel-title {
+      margin: 0;
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+    }
+
+    .core-raid-panel-sub { margin: 4px 0 0; font-size: 12px; color: var(--core-muted); }
+
+    .core-raid-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+
+    .core-raid-tab {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--core-border);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--core-muted);
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .core-raid-tab.active { border-color: var(--gold); color: var(--gold); background: rgba(196, 30, 58, 0.18); }
+
+    .core-roster-group { margin-bottom: 14px; }
+    .core-roster-group h4 {
+      margin: 0 0 8px;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--core-text);
+    }
+    .core-roster-group.tank h4 { color: #5aa9ff; }
+    .core-roster-group.healer h4 { color: #66ff77; }
+    .core-roster-group.dps h4 { color: #ff6a55; }
+
+    .core-roster-items { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .core-roster-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      border-left: 3px solid var(--core-border);
+      font-size: 12px;
+      color: var(--core-text);
+    }
+
+    .core-roster-chip small { color: var(--core-muted); font-size: 11px; }
+    .core-roster-chip.tank { border-left-color: #5aa9ff; }
+    .core-roster-chip.healer { border-left-color: #66ff77; }
+    .core-roster-chip.dps { border-left-color: #ff6a55; }
+
+    .core-calendar-wrap { overflow-x: auto; }
+
+    table.core-calendar {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 420px;
+      font-size: 12px;
+    }
+
+    table.core-calendar th,
+    table.core-calendar td {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    table.core-calendar th {
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+    }
+
+    table.core-calendar td.cal-member { text-align: left; color: var(--core-text); }
+    table.core-calendar td.cal-member small { color: var(--core-muted); }
+
+    .cal-state-g { background: rgba(46, 204, 113, 0.28); color: #9ff0bf; }
+    .cal-state-r { background: rgba(231, 76, 60, 0.28); color: #ffb3ab; }
+    .cal-state-o { background: rgba(230, 126, 34, 0.28); color: #ffc999; }
+    .cal-state-y { background: rgba(241, 196, 15, 0.28); color: #ffe98a; }
+    .cal-state-empty { color: #555; }
+
+    .core-cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--core-muted);
+    }
+
+    .core-cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .core-cal-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    .core-empty-note { color: var(--core-muted); font-size: 13px; padding: 8px 0; }
+
+    .core-app-answers {
+      max-width: 620px;
+      margin: 0 auto 16px;
+      text-align: left;
+      display: grid;
+      gap: 6px;
+    }
+
+    .core-app-answers div { font-size: 13px; color: var(--core-muted); }
+    .core-app-answers strong { color: var(--core-text); }
+
     /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .core-raids-layout { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 768px) {
       body { padding: calc(var(--header-h) + 24px) 14px 28px; }
       .core-header { padding: 24px 0; margin-bottom: 32px; }
@@ -889,8 +1078,9 @@
         }
         coreCardsGrid.innerHTML = cores.filter(core => !core.hiddenFromHub).map(core => {
           const hasGroups = Array.isArray(core.groups) && core.groups.length > 0;
+          const hasRaids = Array.isArray(core.raids) && core.raids.length > 0;
           const canApply = !hasGroups && core.status === 'active' && core.registrationOpen !== false;
-          const ctaText = hasGroups ? 'Ver grupos' : (canApply ? 'Inscrever-se' : (core.status === 'soon' ? 'Em Breve' : 'Inscrições Fechadas'));
+          const ctaText = hasRaids ? 'Ver raids' : (hasGroups ? 'Ver grupos' : (canApply ? 'Inscrever-se' : (core.status === 'soon' ? 'Em Breve' : 'Inscrições Fechadas')));
           return `
           <div class="core-card ${getAccentClass(core.accent)} ${core.status === 'active' ? 'active' : ''}" onclick="openCore('${escapeHtml(core.id)}')">
             ${core.imageUrl ? `<img class="core-card-image" src="${escapeHtml(core.imageUrl)}" alt="${escapeHtml(core.name)}" />` : ''}
@@ -927,6 +1117,7 @@
 
         const isActive = core.status === 'active';
         const hasGroups = Array.isArray(core.groups) && core.groups.length > 0;
+        const hasRaids = Array.isArray(core.raids) && core.raids.length > 0;
         const canApply = !hasGroups && isActive && core.registrationOpen !== false;
         const registrationClosed = core.status === 'closed' || (isActive && core.registrationOpen === false);
 
@@ -954,8 +1145,11 @@
           </ul>
         `;
 
+        // CORE organizado em raids, como no addon (escalados + calendário + aplicação)
+        if (hasRaids) {
+          renderRaidsSection(core, { canApply, registrationClosed });
         // Sub-COREs (ex: CORE do Velho → 40/20/10 MAN)
-        if (hasGroups) {
+        } else if (hasGroups) {
           renderGroups(core);
         // Formulário nativo (se o CORE tiver perguntas) ou iframe legado
         } else if (canApply && core.questions && core.questions.length) {
@@ -1026,7 +1220,352 @@
         `;
       }
 
+      // ── Raids, escalados e calendário (estrutura do addon Core do Velho) ──
+      const RAID_ROLE_ORDER = { Tank: 1, Healer: 2, DPS: 3 };
+      const CAL_STATE_INFO = {
+        g: { label: 'Presente', symbol: '✓' },
+        r: { label: 'Ausente', symbol: '✗' },
+        o: { label: 'Ausência justificada', symbol: 'J' },
+        y: { label: 'Advertência', symbol: '!' }
+      };
+
+      let raidState = {
+        core: null,
+        data: { schedules: [], roster: [], dates: [], presence: [] },
+        selectedRaidId: null,
+        tab: 'roster'
+      };
+
+      function nameKey(name) {
+        return String(name || '').trim().toLowerCase().replace(/-\s*.*$/, '').replace(/\s+/g, '');
+      }
+
+      function classLabel(core, classId) {
+        if (!classId) return '';
+        const classes = (core && core.classes) || window.CORE_CLASSES || [];
+        const found = classes.find(cls => String(cls.id) === String(classId) || cls.name === classId);
+        return found ? found.name : String(classId);
+      }
+
+      function formatRaidDate(value) {
+        if (!value) return '';
+        const date = new Date(value + 'T12:00:00');
+        if (Number.isNaN(date.getTime())) return value;
+        return date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      }
+
+      function raidScheduleFor(raidId) {
+        return (raidState.data.schedules || []).find(item => Number(item.raidId) === Number(raidId)) || null;
+      }
+
+      function raidRosterFor(raidId) {
+        return (raidState.data.roster || []).filter(item => Number(item.raidId) === Number(raidId));
+      }
+
+      function raidDatesFor(raidId) {
+        return (raidState.data.dates || [])
+          .filter(item => Number(item.raidId) === Number(raidId))
+          .map(item => item.date)
+          .sort();
+      }
+
+      function raidPresenceFor(raidId) {
+        return (raidState.data.presence || []).filter(item => Number(item.raidId) === Number(raidId));
+      }
+
+      function raidCounts(raidId) {
+        let tank = 0, healer = 0, dps = 0;
+        for (const member of raidRosterFor(raidId)) {
+          if (member.role === 'Tank') tank += 1;
+          else if (member.role === 'Healer') healer += 1;
+          else dps += 1;
+        }
+        return { tank, healer, dps, total: tank + healer + dps };
+      }
+
+      function raidWhenText(raidId) {
+        const schedule = raidScheduleFor(raidId);
+        if (!schedule) return 'Data a definir';
+        const parts = [];
+        if (schedule.date) parts.push(formatRaidDate(schedule.date));
+        if (schedule.time) parts.push(schedule.time);
+        if (schedule.label) parts.push(schedule.label);
+        return parts.length ? parts.join(' • ') : 'Data a definir';
+      }
+
+      function renderRaidList(core) {
+        const list = document.getElementById('core-raid-list');
+        if (!list) return;
+
+        list.innerHTML = core.raids.map(raid => {
+          const counts = raidCounts(raid.id);
+          const active = Number(raid.id) === Number(raidState.selectedRaidId);
+          return `
+            <button type="button" class="core-raid-row ${active ? 'active' : ''}" data-raid-id="${raid.id}">
+              <span>
+                <span class="core-raid-name">${escapeHtml(raid.name)}</span>
+                <span class="core-raid-meta">${escapeHtml(raidWhenText(raid.id))}${raid.leader ? ' • RL: ' + escapeHtml(raid.leader) : ''}</span>
+              </span>
+              <span class="core-raid-counts">
+                <strong>${counts.total}</strong> escalados<br>${counts.tank}T / ${counts.healer}H / ${counts.dps}D
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-raid-id]').forEach(button => {
+          button.addEventListener('click', () => {
+            raidState.selectedRaidId = Number(button.dataset.raidId);
+            raidState.tab = 'roster';
+            renderRaidList(core);
+            renderRaidPanel(core);
+          });
+        });
+      }
+
+      function renderRoster(raidId) {
+        const members = raidRosterFor(raidId);
+        if (!members.length) {
+          return '<p class="core-empty-note">Nenhum jogador escalado nesta raid ainda.</p>';
+        }
+
+        return ['Tank', 'Healer', 'DPS'].map(role => {
+          const items = members
+            .filter(member => member.role === role)
+            .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+          if (!items.length) return '';
+
+          const title = role === 'DPS' ? 'DPS' : role + 's';
+          const chips = items.map(member => {
+            const extra = [
+              member.spec ? escapeHtml(member.spec) : '',
+              member.class ? escapeHtml(classLabel(raidState.core, member.class)) : ''
+            ].filter(Boolean).join(' • ');
+            return `<span class="core-roster-chip ${role.toLowerCase()}">
+              ${escapeHtml(member.name)}${extra ? ` <small>${extra}</small>` : ''}
+            </span>`;
+          }).join('');
+
+          return `
+            <div class="core-roster-group ${role.toLowerCase()}">
+              <h4>${title} (${items.length})</h4>
+              <div class="core-roster-items">${chips}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderCalendar(raidId) {
+        const dates = raidDatesFor(raidId);
+        const presenceRows = raidPresenceFor(raidId);
+        const presenceMap = new Map();
+        for (const row of presenceRows) {
+          presenceMap.set(nameKey(row.memberName) + '|' + row.date, row.state);
+        }
+
+        const membersByKey = new Map();
+        for (const member of raidRosterFor(raidId)) {
+          membersByKey.set(nameKey(member.name), {
+            name: member.name,
+            role: member.role || '',
+            spec: member.spec || '',
+            class: member.class || '',
+            active: true
+          });
+        }
+        for (const row of presenceRows) {
+          const key = nameKey(row.memberName);
+          if (!membersByKey.has(key)) {
+            membersByKey.set(key, { name: row.memberName, role: '', spec: '', class: '', active: false });
+          }
+        }
+
+        const members = [...membersByKey.values()].sort((a, b) => {
+          if (a.active !== b.active) return a.active ? -1 : 1;
+          const roleDiff = (RAID_ROLE_ORDER[a.role] || 9) - (RAID_ROLE_ORDER[b.role] || 9);
+          if (roleDiff) return roleDiff;
+          return a.name.localeCompare(b.name, 'pt-BR');
+        });
+
+        if (!dates.length) {
+          return '<p class="core-empty-note">Nenhuma data cadastrada para esta raid. O raid leader pode abrir as datas do calendário no painel dos COREs.</p>';
+        }
+        if (!members.length) {
+          return '<p class="core-empty-note">Nenhum jogador escalado nesta raid ainda.</p>';
+        }
+
+        const header = `<tr><th style="text-align:left;">Jogador</th>${dates.map(date =>
+          `<th title="${escapeHtml(date)}">${escapeHtml(formatRaidDate(date))}</th>`
+        ).join('')}</tr>`;
+
+        const rows = members.map(member => {
+          const extra = [member.spec, classLabel(raidState.core, member.class)].filter(Boolean).join(' • ');
+          const cells = dates.map(date => {
+            const state = presenceMap.get(nameKey(member.name) + '|' + date) || '';
+            const info = CAL_STATE_INFO[state];
+            const content = info ? info.symbol : '–';
+            const title = info ? `${info.label} — ${member.name}` : member.name;
+            return `<td class="cal-state-${state || 'empty'}" title="${escapeHtml(title)}">${content}</td>`;
+          }).join('');
+
+          return `<tr>
+            <td class="cal-member">${escapeHtml(member.name)}${member.active ? '' : ' <small>(ex)</small>'}${extra ? ` <small>${escapeHtml(extra)}</small>` : ''}</td>
+            ${cells}
+          </tr>`;
+        }).join('');
+
+        const legend = Object.values(CAL_STATE_INFO).map(info =>
+          `<span><i class="cal-state-${Object.keys(CAL_STATE_INFO).find(key => CAL_STATE_INFO[key] === info)}"></i>${info.label}</span>`
+        ).join('');
+
+        return `
+          <div class="core-calendar-wrap">
+            <table class="core-calendar">
+              <thead>${header}</thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+          <div class="core-cal-legend">${legend}</div>
+        `;
+      }
+
+      function renderRaidPanel(core) {
+        const panel = document.getElementById('core-raid-panel');
+        if (!panel) return;
+
+        const raid = core.raids.find(item => Number(item.id) === Number(raidState.selectedRaidId)) || core.raids[0];
+        if (!raid) {
+          panel.innerHTML = '<p class="core-empty-note">Nenhuma raid encontrada.</p>';
+          return;
+        }
+        raidState.selectedRaidId = raid.id;
+
+        const showCalendar = !!core.calendar;
+        panel.innerHTML = `
+          <div class="core-raid-panel-head">
+            <div>
+              <h3 class="core-raid-panel-title">${escapeHtml(raid.name)}</h3>
+              <p class="core-raid-panel-sub">
+                ${escapeHtml(String(raid.size))} jogadores • RL: ${escapeHtml(raid.leader || 'A definir')}<br>
+                ${escapeHtml(raidWhenText(raid.id))}
+              </p>
+            </div>
+          </div>
+          <div class="core-raid-tabs">
+            <button type="button" class="core-raid-tab ${raidState.tab === 'roster' ? 'active' : ''}" data-tab="roster">Escalados</button>
+            ${showCalendar ? `<button type="button" class="core-raid-tab ${raidState.tab === 'calendar' ? 'active' : ''}" data-tab="calendar">Calendário</button>` : ''}
+          </div>
+          <div id="core-raid-tab-body"></div>
+        `;
+
+        panel.querySelectorAll('[data-tab]').forEach(button => {
+          button.addEventListener('click', () => {
+            raidState.tab = button.dataset.tab;
+            renderRaidPanel(core);
+          });
+        });
+
+        const body = document.getElementById('core-raid-tab-body');
+        if (!body) return;
+        body.innerHTML = (showCalendar && raidState.tab === 'calendar')
+          ? renderCalendar(raid.id)
+          : renderRoster(raid.id);
+      }
+
+      async function loadRaidData(core) {
+        try {
+          const res = await fetch('/api/core/raids/' + encodeURIComponent(core.id));
+          if (res.ok) {
+            const data = await res.json();
+            if (raidState.core === core) {
+              raidState.data = {
+                schedules: data.schedules || [],
+                roster: data.roster || [],
+                dates: data.dates || [],
+                presence: data.presence || []
+              };
+            }
+          }
+        } catch (e) {
+          console.warn('[CORE] Não foi possível carregar escalados e calendário:', e.message);
+        }
+
+        if (raidState.core === core) {
+          renderRaidList(core);
+          renderRaidPanel(core);
+        }
+      }
+
+      function renderRaidsSection(core, options) {
+        raidState.core = core;
+        raidState.selectedRaidId = core.raids[0].id;
+        raidState.tab = 'roster';
+        raidState.data = { schedules: [], roster: [], dates: [], presence: [] };
+
+        detailFormWrap.innerHTML = `
+          <div class="core-raids-layout">
+            <div>
+              <div class="core-raid-list-title">Raids do CORE — ${core.raids.length}</div>
+              <div class="core-raid-list" id="core-raid-list"></div>
+            </div>
+            <div class="core-raid-panel" id="core-raid-panel">
+              <p class="core-empty-note">Carregando escalados e calendário…</p>
+            </div>
+          </div>
+          <div id="core-raid-application"></div>
+        `;
+
+        renderRaidList(core);
+
+        const appTarget = document.getElementById('core-raid-application');
+        if (appTarget) {
+          if (options && options.canApply && core.questions && core.questions.length) {
+            renderNativeForm(core, appTarget);
+          } else if (options && options.canApply && core.formUrl) {
+            appTarget.innerHTML = `
+              <div class="core-form-wrap">
+                <div class="core-form-title">Inscreva-se para o ${escapeHtml(core.name)}</div>
+                <div class="core-form-iframe">
+                  <iframe src="${core.formUrl}?embedded=true" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0">
+                    Carregando formulário…
+                  </iframe>
+                </div>
+              </div>
+            `;
+          } else {
+            appTarget.innerHTML = `
+              <div style="text-align: center; margin-top: 30px;">
+                <button class="core-btn-soon">${options && options.registrationClosed ? 'Inscrições Fechadas' : 'Em Breve'}</button>
+              </div>
+              <div class="soon-note" style="max-width: 800px; margin: 24px auto; text-align: center; font-size: 13px; color: #666; font-family: 'Cinzel', serif; line-height: 1.8; border-left: 3px solid #666; padding-left: 16px;">
+                <strong>${options && options.registrationClosed ? 'Inscrições Fechadas:' : 'Em Breve:'}</strong>
+                ${options && options.registrationClosed ? `O ${escapeHtml(core.name)} não está aceitando novas inscrições no momento.` : `O ${escapeHtml(core.name)} ainda não está aceitando inscrições.`}
+              </div>
+            `;
+          }
+        }
+
+        loadRaidData(core);
+      }
+
       // ── Formulário nativo de inscrição ──
+      function normalizeOption(opt) {
+        if (opt && typeof opt === 'object') {
+          return {
+            value: String(opt.value != null ? opt.value : (opt.label != null ? opt.label : '')),
+            label: String(opt.label != null ? opt.label : (opt.value != null ? opt.value : ''))
+          };
+        }
+        return { value: String(opt), label: String(opt) };
+      }
+
+      function renderOptionTags(options, includePlaceholder) {
+        const opts = (options || []).map(normalizeOption).map(opt =>
+          `<option value="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</option>`
+        ).join('');
+        return (includePlaceholder ? '<option value="">Selecione...</option>' : '') + opts;
+      }
+
       function renderQuestionField(q) {
         const req = q.required ? '<span class="req">*</span>' : '';
         const hint = q.hint ? `<span class="field-hint">${q.hint}</span>` : '';
@@ -1034,18 +1573,24 @@
         let inputHtml = '';
         if (q.type === 'text') {
           inputHtml = `<input type="text" name="${q.id}" placeholder="Sua resposta" />`;
+        } else if (q.type === 'select') {
+          inputHtml = `<select name="${q.id}">${renderOptionTags(q.options, q.required)}</select>`;
+        } else if (q.type === 'spec') {
+          inputHtml = `<select name="${q.id}" data-spec-select data-class-field="${escapeHtml(q.classField || 'class')}" disabled>
+            <option value="">Escolha a classe primeiro</option>
+          </select>`;
         } else if (q.type === 'radio') {
-          inputHtml = `<div class="core-options">${(q.options || []).map(opt => `
+          inputHtml = `<div class="core-options">${(q.options || []).map(normalizeOption).map(opt => `
             <label class="core-option">
-              <input type="radio" name="${q.id}" value="${opt}" />
-              <span>${opt}</span>
+              <input type="radio" name="${q.id}" value="${escapeHtml(opt.value)}" />
+              <span>${escapeHtml(opt.label)}</span>
             </label>
           `).join('')}</div>`;
         } else if (q.type === 'checkbox') {
-          inputHtml = `<div class="core-options">${(q.options || []).map(opt => `
+          inputHtml = `<div class="core-options">${(q.options || []).map(normalizeOption).map(opt => `
             <label class="core-option">
-              <input type="checkbox" name="${q.id}" value="${opt}" />
-              <span>${opt}</span>
+              <input type="checkbox" name="${q.id}" value="${escapeHtml(opt.value)}" />
+              <span>${escapeHtml(opt.label)}</span>
             </label>
           `).join('')}</div>`;
         }
@@ -1059,6 +1604,26 @@
         `;
       }
 
+      function setupSpecSelect(core, form) {
+        const classSelect = form.querySelector('select[name="class"]');
+        const specSelect = form.querySelector('[data-spec-select]');
+        if (!classSelect || !specSelect) return;
+
+        const classes = core.classes || window.CORE_CLASSES || [];
+        const update = () => {
+          const selected = classes.find(cls => String(cls.id) === classSelect.value);
+          const specs = selected && Array.isArray(selected.specs) ? selected.specs : [];
+          specSelect.disabled = !specs.length;
+          specSelect.innerHTML = (specs.length
+            ? '<option value="">Selecione...</option>'
+            : '<option value="">Escolha a classe primeiro</option>')
+            + specs.map(spec => `<option value="${escapeHtml(spec)}">${escapeHtml(spec)}</option>`).join('');
+        };
+
+        classSelect.addEventListener('change', update);
+        update();
+      }
+
       async function fetchMyApplication(coreId) {
         try {
           const res = await fetch('/api/core/my');
@@ -1070,7 +1635,42 @@
         }
       }
 
-      function renderExistingApplication(core, app) {
+      function answerOptionLabel(q, value) {
+        if (q && Array.isArray(q.options)) {
+          const found = q.options.map(normalizeOption).find(opt => opt.value === String(value));
+          if (found) return found.label;
+        }
+        return String(value);
+      }
+
+      function formatAnswerValue(core, q, value) {
+        if (Array.isArray(value)) {
+          return value.map(item => answerOptionLabel(q, item)).join(', ') || '—';
+        }
+        if (value === null || value === undefined || value === '') return '—';
+        return answerOptionLabel(q, value);
+      }
+
+      function renderApplicationAnswers(core, answers) {
+        const questions = core.questions || [];
+        const rows = [];
+        const seen = new Set();
+
+        for (const q of questions) {
+          if (!(q.id in answers)) continue;
+          seen.add(q.id);
+          rows.push(`<div><strong>${q.label.replace(/:\s*$/, '')}:</strong> ${escapeHtml(formatAnswerValue(core, q, answers[q.id]))}</div>`);
+        }
+        for (const [key, value] of Object.entries(answers)) {
+          if (seen.has(key)) continue;
+          rows.push(`<div><strong>${escapeHtml(key)}:</strong> ${escapeHtml(formatAnswerValue(core, null, value))}</div>`);
+        }
+
+        return rows.length ? `<div class="core-app-answers">${rows.join('')}</div>` : '';
+      }
+
+      function renderExistingApplication(core, app, target) {
+        const container = target || detailFormWrap;
         const labels = {
           pending: 'Em análise',
           approved: 'Aprovado',
@@ -1079,7 +1679,7 @@
         };
         const messages = {
           pending: 'Sua inscrição está em análise pela liderança.',
-          approved: 'Você foi aceito neste CORE. Fale com o raid leader para os próximos passos.',
+          approved: 'Você foi aceito neste CORE. Acompanhe acima os escalados e o calendário de presença das raids.',
           rejected: 'Sua inscrição não foi aprovada neste momento.',
           needs_info: 'A liderança precisa de mais informações para concluir sua análise.'
         };
@@ -1087,11 +1687,12 @@
           ? `<div class="core-application-note"><strong>Observação da liderança:</strong> ${escapeHtml(app.review_note)}</div>`
           : '';
 
-        detailFormWrap.innerHTML = `
+        container.innerHTML = `
           <div class="core-form-wrap core-application-box">
             <div class="core-form-title">Sua inscrição — ${escapeHtml(core.name)}</div>
             <span class="core-application-status ${escapeHtml(app.status)}">${escapeHtml(labels[app.status] || app.status)}</span>
             ${note}
+            ${renderApplicationAnswers(core, app.answers || {})}
             <p style="color: var(--core-muted); font-size: 13px; line-height: 1.6; margin: 0;">
               ${escapeHtml(messages[app.status] || 'Inscrição registrada.')}
             </p>
@@ -1099,10 +1700,11 @@
         `;
       }
 
-      async function renderNativeForm(core) {
+      async function renderNativeForm(core, target) {
+        const container = target || detailFormWrap;
         const existing = await fetchMyApplication(core.id);
         if (existing) {
-          renderExistingApplication(core, existing);
+          renderExistingApplication(core, existing, container);
           return;
         }
 
@@ -1125,7 +1727,7 @@
         }
 
         if (!token) {
-          detailFormWrap.innerHTML = `
+          container.innerHTML = `
             <div class="core-form-wrap">
               <div class="core-form-title">Inscreva-se para o ${core.name}</div>
               <div class="core-login-required">
@@ -1139,7 +1741,7 @@
 
         const fields = (core.questions || []).map(renderQuestionField).join('');
 
-        detailFormWrap.innerHTML = `
+        container.innerHTML = `
           <div class="core-form-wrap">
             <div class="core-form-title">Inscreva-se para o ${core.name}</div>
             <form id="core-application-form">
@@ -1152,15 +1754,18 @@
           </div>
         `;
 
-        const form = document.getElementById('core-application-form');
+        const form = container.querySelector('#core-application-form');
+        if (!form) return;
+        setupSpecSelect(core, form);
         form.addEventListener('submit', (e) => {
           e.preventDefault();
-          submitApplication(core, form);
+          submitApplication(core, form, container);
         });
       }
 
-      async function submitApplication(core, form) {
-        const msg = document.getElementById('core-form-msg');
+      async function submitApplication(core, form, target) {
+        const container = target || detailFormWrap;
+        const msg = container.querySelector('#core-form-msg');
         const token = localStorage.getItem('brazug_admin_token');
 
         // Coletar respostas
@@ -1174,6 +1779,11 @@
           if (q.type === 'text') {
             const input = field.querySelector('input[type="text"]');
             const val = input ? input.value.trim() : '';
+            if (q.required && !val) valid = false;
+            answers[q.id] = val;
+          } else if (q.type === 'select' || q.type === 'spec') {
+            const select = field.querySelector('select');
+            const val = select ? select.value : '';
             if (q.required && !val) valid = false;
             answers[q.id] = val;
           } else if (q.type === 'radio') {
@@ -1217,7 +1827,7 @@
           msg.className = 'core-form-msg success';
           msg.textContent = 'Inscrição enviada com sucesso! A liderança da BRAZUG analisará sua candidatura.';
           form.reset();
-          renderNativeForm(core);
+          renderNativeForm(core, container);
         } catch (err) {
           msg.className = 'core-form-msg error';
           msg.textContent = err.message;

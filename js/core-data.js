@@ -5,115 +5,79 @@
    As páginas são geradas automaticamente a partir destes dados.
    ============================================================ */
 
+/* Classes e especializações — mesmas 3 árvores do addon Core do Velho. */
+const CORE_CLASSES = [
+  { id: 'WARRIOR', name: 'Guerreiro', specs: ['Armas', 'Fúria', 'Proteção'] },
+  { id: 'PALADIN', name: 'Paladino', specs: ['Sagrado', 'Proteção', 'Retribuição'] },
+  { id: 'HUNTER', name: 'Caçador', specs: ['Domínio das Feras', 'Precisão', 'Sobrevivência'] },
+  { id: 'ROGUE', name: 'Ladino', specs: ['Assassinato', 'Combate', 'Subterfúgio'] },
+  { id: 'PRIEST', name: 'Sacerdote', specs: ['Disciplina', 'Sagrado', 'Sombra'] },
+  { id: 'SHAMAN', name: 'Xamã', specs: ['Elemental', 'Aperfeiçoamento', 'Restauração'] },
+  { id: 'MAGE', name: 'Mago', specs: ['Arcano', 'Fogo', 'Gelo'] },
+  { id: 'WARLOCK', name: 'Bruxo', specs: ['Suplício', 'Demonologia', 'Destruição'] },
+  { id: 'DRUID', name: 'Druida', specs: ['Equilíbrio', 'Feral', 'Restauração'] }
+];
+
+/* As 7 raids do addon: 1x 40 man, 2x 20 man e 4x 10 man. */
+const CORE_RAIDS = [
+  { id: 1, size: 40, name: 'Raid 40 man', leader: 'Fkeall' },
+  { id: 2, size: 20, name: 'Raid 20 man #1', leader: 'Fkeall' },
+  { id: 3, size: 20, name: 'Raid 20 man #2', leader: 'Sterftes' },
+  { id: 4, size: 10, name: 'Raid 10 man #1', leader: 'Fkeall' },
+  { id: 5, size: 10, name: 'Raid 10 man #2', leader: 'Sterftes' },
+  { id: 6, size: 10, name: 'Raid 10 man #3', leader: 'A definir' },
+  { id: 7, size: 10, name: 'Raid 10 man #4', leader: 'A definir' }
+];
+
 const VELHO_QUESTIONS = [
-  { id: 'nick', type: 'text', label: 'Qual teu nick no WoW?', required: true, hint: 'Discord precisa estar o mesmo nick.' },
-  { id: 'play_mode', type: 'radio', label: 'Pretende jogar o HC ou apenas o PVP?', required: true, options: ['Sim, vou jogar o HC', 'Não, apenas o PVP'] },
-  { id: 'days', type: 'checkbox', label: 'Quais são seus dias da semana disponíveis para raidar?', required: true, hint: 'lembrando, reservar 2hs', options: ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'] },
-  { id: 'times', type: 'radio', label: 'Quais os melhores horários para raid?', required: true, options: ['20:00h - 22:00h', '21:00h - 23:00h', '22:00h - 00:00h'] },
-  { id: 'role', type: 'radio', label: 'Qual função pretende exercer?', required: true, options: ['Tank', 'Healer', 'DPS'] },
-  { id: 'class', type: 'text', label: 'Qual classe pretende criar?', required: true },
-  { id: 'leader', type: 'radio', label: 'Tem interesse em ser raid leader de core 10-man?', required: true, options: ['Sim', 'Não'] }
+  { id: 'nick', type: 'text', label: 'Qual teu nick no WoW?', required: true, hint: 'Use o nome exato do personagem. O Discord precisa estar com o mesmo nick.' },
+  { id: 'role', type: 'radio', label: 'Defina sua função:', required: true, options: ['Tank', 'Healer', 'DPS'] },
+  {
+    id: 'class',
+    type: 'select',
+    label: 'Qual sua classe?',
+    required: true,
+    options: CORE_CLASSES.map(c => ({ value: c.id, label: c.name }))
+  },
+  { id: 'spec', type: 'spec', label: 'Qual sua especialização?', required: true, classField: 'class', hint: 'As 3 árvores da sua classe, como no addon.' },
+  {
+    id: 'raids',
+    type: 'checkbox',
+    label: 'Selecione qual core se candidatar:',
+    required: true,
+    hint: 'Pode marcar mais de uma raid. Vermelho = selecionada; no addon amarelo = aplicação enviada e verde = escalado.',
+    options: CORE_RAIDS.map(r => ({ value: String(r.id), label: r.name }))
+  },
+  { id: 'note', type: 'text', label: 'Observação', required: false, hint: 'Opcional — disponibilidade, experiência, etc.' }
 ];
 
 const BRAZUG_CORES = [
   {
     id: 'velho',
     name: 'CORE do Velho',
-    subtitle: 'Veteranos da BRAZUG — Liderança, estratégia e mentoria no Classic HC',
+    subtitle: 'Veteranos da BRAZUG — 1x 40 man, 2x 20 man e 4x 10 man',
     badge: '👴 CORE Sênior — Ativo',
     badgeClass: 'active',
     accent: '#c41e3a',          // Vermelho Horda
     accentGlow: 'rgba(196, 30, 58, 0.4)',
     gold: '#f7c14d',
     status: 'active',
-    formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSd8SODLr6mrQjAeyBRpuowe6DaAHzMQVTC1lkZwEAyn0FzITA/viewform',
-    description: 'O CORE do Velho é o grupo de veteranos da guilda BRAZUG. Liderado por Velho do WoW (Core Leader) e Fkeall (Raid Leader). Estrutura: 40 MAN com RL FKEALL, 2 grupos 20-MAN (GRUPO 1 - RL: FKEALL, GRUPO 2 - RL: STERFTES), 4 grupos 10-MAN (GRUPO 1 - RL: FKEALL, GRUPO 2 - RL: STERFTES, GRUPO 3 - RL A DEFINIR, GRUPO 4 - RL A DEFINIR).',
-    features: [
-      { icon: 'fa-crown', label: 'Core Leader', text: 'Velho do WoW' },
-      { icon: 'fa-comments', label: 'Raid Leader', text: 'Fkeall' },
-      { icon: 'fa-users', label: 'Estrutura 40 MAN', text: '1 raid de 40 pessoas com RL: FKEALL' },
-      { icon: 'fa-layer-group', label: '2 Grupos 20-MAN', text: 'GRUPO 1 - RL: FKEALL | GRUPO 2 - RL: STERFTES' },
-      { icon: 'fa-layer-group', label: '4 Grupos 10-MAN', text: 'GRUPO 1 - RL: FKEALL | GRUPO 2 - RL: STERFTES | GRUPO 3 - RL A DEFINIR | GRUPO 4 - RL A DEFINIR' },
-      { icon: 'fa-user-graduate', label: 'Mentoria', text: 'Veteranos ajudam novos membros a entender mecânicas e sobrevivência no HC.' }
-    ],
-    requirement: 'Membro ativo da BRAZUG com histórico comprovado no Classic HC. Discord deve estar com o mesmo nick do WoW. Convite via liderança.',
-    groups: [
-      { id: 'velho-40', name: '40 MAN', size: 40, leaderName: 'Fkeall', description: 'Raid principal de 40 jogadores.' },
-      { id: 'velho-20', name: '20 MAN', size: 20, leaderName: 'Fkeall / Sterftes', description: 'Dois grupos de 20 jogadores.' },
-      { id: 'velho-10', name: '10 MAN', size: 10, leaderName: 'A definir', description: 'Quatro grupos de 10 jogadores.' }
-    ],
-    questions: VELHO_QUESTIONS
-  },
-  {
-    id: 'velho-40',
-    parentId: 'velho',
-    hiddenFromHub: true,
-    name: 'CORE do Velho — 40 MAN',
-    subtitle: 'Raid principal de 40 jogadores do CORE do Velho',
-    badge: '⚔️ 40 MAN — Ativo',
-    badgeClass: 'active',
-    accent: '#c41e3a',
-    accentGlow: 'rgba(196, 30, 58, 0.4)',
-    gold: '#f7c14d',
-    status: 'active',
     registrationOpen: true,
     formUrl: null,
     leaderName: 'Fkeall',
-    description: 'Raid principal do CORE do Velho, com 40 jogadores e foco em progressão, estratégia e consistência no Classic Hardcore.',
+    description: 'O CORE do Velho é o grupo de veteranos da guilda BRAZUG, liderado por Velho do WoW (Core Leader) e Fkeall (Raid Leader). A organização segue o addon Core do Velho: 1 raid 40 man, 2 raids 20 man (#1 e #2) e 4 raids 10 man (#1 a #4). Aplique pelo site escolhendo função, especialização e as raids — igual ao addon.',
     features: [
-      { icon: 'fa-users', label: 'Formato', text: '40 jogadores' },
+      { icon: 'fa-crown', label: 'Core Leader', text: 'Velho do WoW' },
       { icon: 'fa-comments', label: 'Raid Leader', text: 'Fkeall' },
-      { icon: 'fa-calendar-days', label: 'Raid', text: 'Horário definido pela liderança' }
+      { icon: 'fa-users', label: 'Raid 40 man', text: '1 raid de 40 jogadores — RL: Fkeall' },
+      { icon: 'fa-layer-group', label: 'Raids 20 man', text: '2 raids (#1 RL: Fkeall | #2 RL: Sterftes)' },
+      { icon: 'fa-layer-group', label: 'Raids 10 man', text: '4 raids (#1 RL: Fkeall | #2 RL: Sterftes | #3 e #4 RL: a definir)' },
+      { icon: 'fa-user-graduate', label: 'Mentoria', text: 'Veteranos ajudam novos membros a entender mecânicas e sobrevivência no HC.' }
     ],
-    requirement: 'Membro ativo da BRAZUG com histórico comprovado no Classic HC. Discord deve estar com o mesmo nick do WoW.',
-    questions: VELHO_QUESTIONS
-  },
-  {
-    id: 'velho-20',
-    parentId: 'velho',
-    hiddenFromHub: true,
-    name: 'CORE do Velho — 20 MAN',
-    subtitle: 'Grupos de 20 jogadores do CORE do Velho',
-    badge: '⚔️ 20 MAN — Ativo',
-    badgeClass: 'active',
-    accent: '#c41e3a',
-    accentGlow: 'rgba(196, 30, 58, 0.4)',
-    gold: '#f7c14d',
-    status: 'active',
-    registrationOpen: true,
-    formUrl: null,
-    leaderName: 'Fkeall / Sterftes',
-    description: 'Dois grupos de 20 jogadores do CORE do Velho, com raid leaders dedicados e foco em progressão consistente.',
-    features: [
-      { icon: 'fa-users', label: 'Formato', text: '2 grupos de 20 jogadores' },
-      { icon: 'fa-comments', label: 'Raid Leaders', text: 'Fkeall e Sterftes' },
-      { icon: 'fa-calendar-days', label: 'Raid', text: 'Horário definido pela liderança' }
-    ],
-    requirement: 'Membro ativo da BRAZUG com histórico comprovado no Classic HC. Discord deve estar com o mesmo nick do WoW.',
-    questions: VELHO_QUESTIONS
-  },
-  {
-    id: 'velho-10',
-    parentId: 'velho',
-    hiddenFromHub: true,
-    name: 'CORE do Velho — 10 MAN',
-    subtitle: 'Grupos de 10 jogadores do CORE do Velho',
-    badge: '⚔️ 10 MAN — Ativo',
-    badgeClass: 'active',
-    accent: '#c41e3a',
-    accentGlow: 'rgba(196, 30, 58, 0.4)',
-    gold: '#f7c14d',
-    status: 'active',
-    registrationOpen: true,
-    formUrl: null,
-    leaderName: 'A definir',
-    description: 'Quatro grupos de 10 jogadores do CORE do Velho, ideais para conteúdo menor, mentoria e progressão em grupo.',
-    features: [
-      { icon: 'fa-users', label: 'Formato', text: '4 grupos de 10 jogadores' },
-      { icon: 'fa-comments', label: 'Raid Leaders', text: 'Fkeall, Sterftes e líderes a definir' },
-      { icon: 'fa-calendar-days', label: 'Raid', text: 'Horário definido pela liderança' }
-    ],
-    requirement: 'Membro ativo da BRAZUG com histórico comprovado no Classic HC. Discord deve estar com o mesmo nick do WoW.',
+    requirement: 'Membro ativo da BRAZUG com histórico comprovado no Classic HC. Discord deve estar com o mesmo nick do WoW. Convite via liderança.',
+    raids: CORE_RAIDS,
+    classes: CORE_CLASSES,
+    calendar: true,
     questions: VELHO_QUESTIONS
   },
   {
@@ -187,3 +151,5 @@ const BRAZUG_CORES = [
 
 // Export para uso global
 window.BRAZUG_CORES = BRAZUG_CORES;
+window.CORE_CLASSES = CORE_CLASSES;
+window.CORE_RAIDS = CORE_RAIDS;

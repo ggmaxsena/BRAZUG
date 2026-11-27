@@ -43,7 +43,10 @@
             <button type="button" data-tab="characters"><i class="fa-solid fa-shield-halved"></i> Personagens</button>
             <button type="button" data-tab="adventures"><i class="fa-solid fa-book-open"></i> Aventuras</button>
             <button type="button" data-tab="cores"><i class="fa-solid fa-people-group"></i> Inscrições CORE</button>
-            <button type="button" data-tab="reports"><i class="fa-solid fa-file-csv"></i> Relatórios</button>
+            <button type="button" data-tab="reports-site"><i class="fa-solid fa-file-csv"></i> Relatório Site</button>
+            <button type="button" data-tab="reports-guild"><i class="fa-solid fa-users"></i> Relatório Guild</button>
+            <button type="button" data-tab="sponsorship"><i class="fa-solid fa-handshake"></i> Patrocínio</button>
+            <button type="button" data-tab="lives"><i class="fa-solid fa-tower-broadcast"></i> Lives</button>
             <button type="button" data-tab="settings"><i class="fa-solid fa-sliders"></i> Configurações</button>
           </nav>
 
@@ -225,8 +228,8 @@
             </div>
           </section>
 
-          <!-- REPORTS -->
-          <section id="panel-reports" class="admin-panel">
+          <!-- REPORTS - SITE -->
+          <section id="panel-reports-site" class="admin-panel">
             <div id="report-kpis" class="kpi-grid"></div>
 
             <div class="admin-grid">
@@ -293,6 +296,236 @@
                 </div>
                 <div id="report-cores" class="table-wrap"></div>
               </div>
+            </div>
+          </section>
+
+          <!-- REPORTS - GUILD -->
+          <section id="panel-reports-guild" class="admin-panel">
+            <div id="guild-report-kpis" class="kpi-grid"></div>
+
+            <div class="admin-grid">
+              <div class="report-grid">
+                <div class="report-card">
+                  <h3>Membros das guildas</h3>
+                  <p>Personagens de BRAZUG, BRAZUG II e BRAZUG LIL via Battle.net API, com classe, raça, nível e rank.</p>
+                  <button type="button" class="admin-btn primary" data-report="forever-members"><i class="fa-solid fa-download"></i> Baixar CSV</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-grid two">
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Resumo por classe — guildas</h2>
+                  <span class="admin-card-meta" id="report-forever-meta">Battle.net API</span>
+                </div>
+                <div id="report-forever-classes" class="table-wrap">
+                  <div class="loading-state">Carregando dados das guildas...</div>
+                </div>
+              </div>
+
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Resumo por raça — guildas</h2>
+                  <span class="admin-card-meta">Battle.net API</span>
+                </div>
+                <div id="report-forever-races" class="table-wrap"></div>
+              </div>
+            </div>
+
+            <div class="admin-grid two">
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Resumo por guilda</h2>
+                  <span class="admin-card-meta">Battle.net API</span>
+                </div>
+                <div id="report-forever-guilds" class="table-wrap"></div>
+              </div>
+
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Faixas de nível — guildas</h2>
+                  <span class="admin-card-meta">Battle.net API</span>
+                </div>
+                <div id="report-forever-levels" class="table-wrap"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SPONSORSHIP -->
+          <section id="panel-sponsorship" class="admin-panel">
+            <div id="sponsorship-kpis" class="kpi-grid"></div>
+
+            <div class="admin-grid">
+              <div class="report-grid">
+                <div class="report-card">
+                  <h3>Resumo para patrocínio</h3>
+                  <p>Comunidade in-game, site, Discord e Twitch consolidados em CSV e em PDF estruturado para propostas comerciais.</p>
+                  <button type="button" class="admin-btn primary" data-report="sponsorship"><i class="fa-solid fa-download"></i> Baixar resumo CSV</button>
+                  <div class="pdf-actions">
+                    <button type="button" class="admin-btn" data-report-pdf="7"><i class="fa-solid fa-file-pdf"></i> PDF 7 dias</button>
+                    <button type="button" class="admin-btn" data-report-pdf="30"><i class="fa-solid fa-file-pdf"></i> PDF 30 dias</button>
+                    <button type="button" class="admin-btn" data-report-pdf="all"><i class="fa-solid fa-file-pdf"></i> PDF sempre</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-grid two">
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Retenção e progressão da comunidade</h2>
+                  <span class="admin-card-meta" id="sponsor-levels-meta">personagens por faixa de nível</span>
+                </div>
+                <div class="chart-box"><canvas id="chart-sponsor-levels"></canvas></div>
+                <div id="chart-sponsor-levels-empty" class="empty-state" hidden></div>
+              </div>
+
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Escala da comunidade</h2>
+                  <span class="admin-card-meta" id="sponsor-guilds-meta">personagens por divisão</span>
+                </div>
+                <div class="chart-box"><canvas id="chart-sponsor-guilds"></canvas></div>
+                <div id="chart-sponsor-guilds-empty" class="empty-state" hidden></div>
+              </div>
+            </div>
+
+            <div class="admin-grid two">
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Tendência de audiência nas lives</h2>
+                  <span class="admin-card-meta" id="sponsor-twitch-meta">pico e média por dia — 30 dias</span>
+                </div>
+                <div class="chart-box"><canvas id="chart-sponsor-twitch"></canvas></div>
+                <div id="chart-sponsor-twitch-empty" class="empty-state" hidden></div>
+              </div>
+
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Horário nobre das lives</h2>
+                  <span class="admin-card-meta" id="sponsor-prime-time-meta">média de espectadores por hora</span>
+                </div>
+                <div class="chart-box"><canvas id="chart-sponsor-prime-time"></canvas></div>
+                <div id="chart-sponsor-prime-time-empty" class="empty-state" hidden></div>
+              </div>
+            </div>
+
+            <div class="admin-card" style="margin-top: 18px;">
+              <div class="admin-card-header">
+                <h2 class="admin-card-title">Funil da comunidade</h2>
+                <span class="admin-card-meta">personagens → nomes únicos → ativos</span>
+              </div>
+              <div id="sponsor-funnel"></div>
+            </div>
+
+            <div class="admin-grid two">
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Comunidade in-game</h2>
+                  <span class="admin-card-meta" id="sponsorship-community-meta">Battle.net API</span>
+                </div>
+                <div id="sponsorship-community" class="table-wrap"></div>
+              </div>
+
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Presença digital</h2>
+                  <span class="admin-card-meta">Discord / Twitch / Site</span>
+                </div>
+                <div id="sponsorship-digital" class="table-wrap"></div>
+              </div>
+            </div>
+
+            <div class="admin-grid two">
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Por guilda</h2>
+                  <span class="admin-card-meta">personagens / nomes únicos / nível</span>
+                </div>
+                <div id="sponsorship-guilds" class="table-wrap"></div>
+              </div>
+
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Nomes repetidos entre divisões</h2>
+                  <span class="admin-card-meta" id="sponsorship-duplicates-meta">nomes que aparecem mais de uma vez</span>
+                </div>
+                <div id="sponsorship-duplicates" class="table-wrap"></div>
+              </div>
+            </div>
+
+            <div class="admin-grid two">
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Por classe</h2>
+                  <span class="admin-card-meta">personagens / nível / máximo</span>
+                </div>
+                <div id="sponsorship-classes" class="table-wrap"></div>
+              </div>
+
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Por raça</h2>
+                  <span class="admin-card-meta">distribuição de personagens</span>
+                </div>
+                <div id="sponsorship-races" class="table-wrap"></div>
+              </div>
+            </div>
+
+            <div class="admin-card" style="margin-top: 18px;">
+              <div class="admin-card-header">
+                <h2 class="admin-card-title">Dados pendentes para fechar patrocínio</h2>
+                <span class="admin-card-meta">o que ainda não é medido automaticamente</span>
+              </div>
+              <div id="sponsorship-limitations"></div>
+            </div>
+          </section>
+
+          <!-- LIVES -->
+          <section id="panel-lives" class="admin-panel">
+            <div class="filter-bar">
+              <select id="lives-period">
+                <option value="7">Últimos 7 dias</option>
+                <option value="30" selected>Últimos 30 dias</option>
+                <option value="90">Últimos 90 dias</option>
+                <option value="365">Últimos 12 meses</option>
+                <option value="all">Todo o histórico</option>
+              </select>
+              <button type="button" id="lives-collect"><i class="fa-solid fa-satellite-dish"></i> Coletar agora</button>
+              <button type="button" data-report="twitch"><i class="fa-solid fa-download"></i> Baixar CSV</button>
+            </div>
+
+            <div id="lives-kpis" class="kpi-grid"></div>
+            <p id="lives-meta" class="admin-card-meta" style="margin: 0 0 14px;"></p>
+
+            <div class="admin-grid two">
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Streamers no período</h2>
+                  <span class="admin-card-meta" id="lives-streamers-meta">pico / média / horas</span>
+                </div>
+                <div id="lives-streamers" class="table-wrap"></div>
+              </div>
+
+              <div class="admin-card">
+                <div class="admin-card-header">
+                  <h2 class="admin-card-title">Por dia</h2>
+                  <span class="admin-card-meta">pico / média / streamers</span>
+                </div>
+                <div id="lives-daily" class="table-wrap"></div>
+              </div>
+            </div>
+
+            <div class="admin-card" style="margin-top: 18px;">
+              <div class="admin-card-header">
+                <h2 class="admin-card-title">Como funciona a coleta</h2>
+                <span class="admin-card-meta">histórico automático</span>
+              </div>
+              <p id="lives-collector-note" class="admin-card-meta" style="margin: 0; line-height: 1.7;">
+                O servidor grava um snapshot das lives da guilda a cada 10 minutos. As médias, picos e horas de live
+                são calculados a partir dessas amostras. Use “Coletar agora” para registrar um ponto imediatamente.
+              </p>
             </div>
           </section>
 
@@ -367,6 +600,13 @@
 
       const state = {
         analytics: null,
+        foreverReport: null,
+        foreverLoaded: false,
+        sponsorshipReport: null,
+        sponsorshipLoaded: false,
+        livesReport: null,
+        livesLoaded: false,
+        livesDays: 30,
         users: [],
         characters: [],
         adventures: [],
@@ -375,13 +615,20 @@
         charts: {}
       };
 
+      let foreverLoading = null;
+      let sponsorshipLoading = null;
+      let livesLoading = null;
+
       const TAB_META = {
         overview: { title: "Visão geral", sub: "Métricas consolidadas da comunidade." },
         players: { title: "Jogadores", sub: "Contas cadastradas e vínculos com personagens." },
         characters: { title: "Personagens", sub: "Classes, raças, níveis e status Hardcore." },
         adventures: { title: "Aventuras", sub: "Crônicas enviadas e moderação do mural." },
         cores: { title: "Inscrições CORE", sub: "Candidaturas e status de aprovação." },
-        reports: { title: "Relatórios", sub: "Exportação e resumos analíticos." },
+        "reports-site": { title: "Relatório Site", sub: "Jogadores, personagens, aventuras e COREs cadastrados no site." },
+        "reports-guild": { title: "Relatório Guild", sub: "Dados das guildas no WoW Forever via Battle.net API." },
+        sponsorship: { title: "Relatório de Patrocínio", sub: "Comunidade, alcance e presença digital para propostas comerciais." },
+        lives: { title: "Relatório de Lives", sub: "Histórico periódico das transmissões da guilda na Twitch." },
         settings: { title: "Configurações", sub: "Chaves dinâmicas do site." }
       };
 
@@ -450,7 +697,7 @@
       function invalidateAnalytics() {
         state.analytics = null;
         state.loaded.overview = false;
-        state.loaded.reports = false;
+        state.loaded["reports-site"] = false;
       }
 
       function showAlert(message) {
@@ -560,8 +807,23 @@
       }
 
       async function loadTab(name) {
-        if (name === "overview" || name === "reports") {
+        if (name === "overview" || name === "reports-site") {
           await loadDashboard();
+          return;
+        }
+        if (name === "reports-guild") {
+          await loadForeverReport();
+          if (state.foreverLoaded) state.loaded["reports-guild"] = true;
+          return;
+        }
+        if (name === "sponsorship") {
+          await loadSponsorshipReport();
+          if (state.sponsorshipLoaded) state.loaded.sponsorship = true;
+          return;
+        }
+        if (name === "lives") {
+          await loadLivesReport();
+          if (state.livesLoaded) state.loaded.lives = true;
           return;
         }
         if (name === "players") {
@@ -605,12 +867,30 @@
         const active = $(".admin-nav button.active");
         const name = active ? active.dataset.tab : "overview";
         state.loaded[name] = false;
-        if (name === "overview" || name === "reports") invalidateAnalytics();
+        if (name === "overview" || name === "reports-site") invalidateAnalytics();
+        if (name === "reports-guild") {
+          state.foreverLoaded = false;
+          state.foreverReport = null;
+        }
+        if (name === "sponsorship") {
+          state.sponsorshipLoaded = false;
+          state.sponsorshipReport = null;
+        }
+        if (name === "lives") {
+          state.livesLoaded = false;
+          state.livesReport = null;
+        }
         await loadTab(name);
       }
 
       async function refreshAll() {
         invalidateAnalytics();
+        state.foreverReport = null;
+        state.foreverLoaded = false;
+        state.sponsorshipReport = null;
+        state.sponsorshipLoaded = false;
+        state.livesReport = null;
+        state.livesLoaded = false;
         state.users = [];
         state.characters = [];
         state.adventures = [];
@@ -634,7 +914,7 @@
         try {
           state.analytics = await api("/api/admin/analytics");
           state.loaded.overview = true;
-          state.loaded.reports = true;
+          state.loaded["reports-site"] = true;
           renderDashboard();
         } catch (e) {
           showAlert(e.message);
@@ -895,6 +1175,844 @@
         });
         const coresEl = $("#report-cores");
         if (coresEl) coresEl.innerHTML = simpleTable(["Status", "Inscrições"], coreRows);
+      }
+
+      /* ── RELATÓRIO DAS GUILDAS (BATTLE.NET API) ─────────── */
+
+      async function loadForeverReport(force) {
+        if (state.foreverLoaded && !force) {
+          renderForeverReport();
+          return;
+        }
+        if (foreverLoading) return foreverLoading;
+
+        const classesEl = $("#report-forever-classes");
+        const meta = $("#report-forever-meta");
+        if (classesEl && !state.foreverReport) {
+          classesEl.innerHTML = '<div class="loading-state">Carregando dados das guildas...</div>';
+        }
+        if (meta) meta.textContent = "Carregando Battle.net API...";
+
+        foreverLoading = (async () => {
+          try {
+            state.foreverReport = await api("/api/admin/reports/forever");
+            state.foreverLoaded = !!state.foreverReport.available;
+            renderForeverReport();
+          } catch (e) {
+            state.foreverReport = {
+              available: false,
+              error: e.message,
+              totals: null,
+              guilds: [],
+              byClass: [],
+              byRace: [],
+              byLevel: []
+            };
+            state.foreverLoaded = false;
+            renderForeverReport();
+          } finally {
+            foreverLoading = null;
+          }
+        })();
+
+        return foreverLoading;
+      }
+
+      function renderForeverReport() {
+        const data = state.foreverReport;
+        const kpisEl = $("#guild-report-kpis");
+        const meta = $("#report-forever-meta");
+        const classesEl = $("#report-forever-classes");
+        const racesEl = $("#report-forever-races");
+        const guildsEl = $("#report-forever-guilds");
+        const levelsEl = $("#report-forever-levels");
+        if (!data) return;
+
+        if (!data.available) {
+          if (kpisEl) {
+            kpisEl.innerHTML = kpiCard(
+              "fa-solid fa-triangle-exclamation",
+              "Guildas no Forever",
+              "Indisponível",
+              "Falha ao consultar a Battle.net API"
+            );
+          }
+          const message = `<div class="empty-state">Não foi possível carregar os dados das guildas na Battle.net API: ${escapeHtml(data.error || "erro desconhecido")}</div>`;
+          [classesEl, racesEl, guildsEl, levelsEl].forEach((el) => {
+            if (el) el.innerHTML = message;
+          });
+          if (meta) meta.textContent = "API indisponível";
+          return;
+        }
+
+        const totals = data.totals || {};
+        if (kpisEl) {
+          kpisEl.innerHTML = [
+            kpiCard(
+              "fa-solid fa-people-group",
+              "Guildas",
+              n(totals.guilds),
+              "BRAZUG, BRAZUG II e BRAZUG LIL"
+            ),
+            kpiCard(
+              "fa-solid fa-users",
+              "Personagens nas guildas",
+              n(totals.members),
+              "dados da Battle.net API"
+            ),
+            kpiCard(
+              "fa-solid fa-chart-line",
+              "Nível médio",
+              n(totals.avgLevel),
+              "média das guildas"
+            ),
+            kpiCard(
+              "fa-solid fa-ranking-star",
+              "Nível máximo",
+              n(totals.maxLevel),
+              "personagem mais alto"
+            )
+          ].join("");
+        }
+
+        if (meta) {
+          const updated = data.updatedAt
+            ? new Date(data.updatedAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+            : "";
+          meta.textContent = `${n(totals.guilds)} guildas • ${n(totals.members)} personagens • nível médio ${n(totals.avgLevel)}${updated ? ` • ${updated}` : ""}`;
+        }
+
+        const classRows = (data.byClass || []).map((row) => `
+          <tr>
+            <td class="strong" style="color:${classColor(row.class_name)}">${escapeHtml(row.class_name)}</td>
+            <td class="num">${n(row.count)}</td>
+            <td class="num">${n(row.avg_level)}</td>
+            <td class="num">${n(row.max_level)}</td>
+          </tr>
+        `);
+        if (classesEl) {
+          classesEl.innerHTML = simpleTable(
+            ["Classe", "Personagens", "Nível médio", "Nível máximo"],
+            classRows
+          );
+        }
+
+        const raceRows = (data.byRace || []).map((row) => `
+          <tr>
+            <td class="strong">${escapeHtml(row.race)}</td>
+            <td class="num">${n(row.count)}</td>
+          </tr>
+        `);
+        if (racesEl) racesEl.innerHTML = simpleTable(["Raça", "Personagens"], raceRows);
+
+        const guildRows = (data.guilds || []).map((guild) => `
+          <tr>
+            <td class="strong">${escapeHtml(guild.name || guild.slug)}</td>
+            <td class="num">${n(guild.members)}</td>
+            <td class="num">${n(guild.avgLevel)}</td>
+            <td class="num">${n(guild.maxLevel)}</td>
+          </tr>
+        `);
+        if (guildsEl) {
+          guildsEl.innerHTML = simpleTable(
+            ["Guilda", "Personagens", "Nível médio", "Nível máximo"],
+            guildRows
+          );
+        }
+
+        const levelRows = (data.byLevel || []).map((row) => `
+          <tr>
+            <td class="strong">${escapeHtml(row.bracket)}</td>
+            <td class="num">${n(row.count)}</td>
+          </tr>
+        `);
+        if (levelsEl) levelsEl.innerHTML = simpleTable(["Faixa", "Personagens"], levelRows);
+      }
+
+      /* ── RELATÓRIO DE PATROCÍNIO ────────────────────────── */
+
+      async function loadSponsorshipReport(force) {
+        if (state.sponsorshipLoaded && !force) {
+          renderSponsorshipReport();
+          return;
+        }
+        if (sponsorshipLoading) return sponsorshipLoading;
+
+        const kpisEl = $("#sponsorship-kpis");
+        if (kpisEl) {
+          kpisEl.innerHTML = '<div class="loading-state">Consolidando comunidade, site, Discord e Twitch...</div>';
+        }
+
+        sponsorshipLoading = (async () => {
+          try {
+            state.sponsorshipReport = await api("/api/admin/reports/sponsorship");
+            state.sponsorshipLoaded = true;
+            renderSponsorshipReport();
+          } catch (e) {
+            state.sponsorshipReport = {
+              generatedAt: null,
+              community: {
+                available: false,
+                error: e.message,
+                totalCharacters: 0,
+                uniqueNames: 0,
+                duplicateCharacters: 0,
+                repeatedNames: 0,
+                crossGuildNames: 0,
+                level60: 0,
+                leadership: 0,
+                avgLevel: 0,
+                medianLevel: 0,
+                guilds: [],
+                ranks: [],
+                byClass: [],
+                byRace: [],
+                duplicates: []
+              },
+              site: { available: false, error: e.message },
+              discord: { available: false, error: e.message, online: null },
+              twitch: { available: false, error: e.message, liveStreams: 0, totalViewers: 0, topStreams: [] },
+              limitations: []
+            };
+            state.sponsorshipLoaded = false;
+            renderSponsorshipReport();
+          } finally {
+            sponsorshipLoading = null;
+          }
+        })();
+
+        return sponsorshipLoading;
+      }
+
+      function renderSponsorshipReport() {
+        const data = state.sponsorshipReport;
+        if (!data) return;
+
+        const community = data.community || {};
+        const site = data.site || {};
+        const discord = data.discord || {};
+        const twitchData = data.twitch || {};
+        const kpisEl = $("#sponsorship-kpis");
+        const communityEl = $("#sponsorship-community");
+        const digitalEl = $("#sponsorship-digital");
+        const guildsEl = $("#sponsorship-guilds");
+        const duplicatesEl = $("#sponsorship-duplicates");
+        const classesEl = $("#sponsorship-classes");
+        const racesEl = $("#sponsorship-races");
+        const limitationsEl = $("#sponsorship-limitations");
+        const communityMeta = $("#sponsorship-community-meta");
+        const duplicatesMeta = $("#sponsorship-duplicates-meta");
+
+        if (kpisEl) {
+          kpisEl.innerHTML = [
+            kpiCard(
+              "fa-solid fa-users",
+              "Personagens in-game",
+              n(community.totalCharacters || 0),
+              `${n((community.guilds || []).length)} guildas`
+            ),
+            kpiCard(
+              "fa-solid fa-user-group",
+              "Nomes únicos",
+              n(community.uniqueNames || 0),
+              community.duplicateCharacters
+                ? `${n(community.duplicateCharacters)} personagens além dos únicos`
+                : "todos os nomes são únicos"
+            ),
+            kpiCard(
+              "fa-solid fa-ranking-star",
+              "Nível 60",
+              n(community.level60 || 0),
+              `média ${n(community.avgLevel || 0)}`
+            ),
+            kpiCard(
+              "fa-brands fa-discord",
+              "Online no Discord",
+              discord.available ? n(discord.online) : "—",
+              discord.available ? "agora" : "indisponível"
+            ),
+            kpiCard(
+              "fa-solid fa-tower-broadcast",
+              "Streams ao vivo",
+              twitchData.available ? n(twitchData.liveStreams) : "—",
+              twitchData.available ? "agora" : "indisponível"
+            ),
+            kpiCard(
+              "fa-solid fa-eye",
+              "Espectadores agora",
+              twitchData.available ? n(twitchData.totalViewers) : "—",
+              "soma das lives"
+            )
+          ].join("");
+        }
+
+        if (communityMeta) {
+          if (community.available) {
+            const updated = community.updatedAt
+              ? new Date(community.updatedAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+              : "";
+            communityMeta.textContent = `${n((community.guilds || []).length)} guildas • ${n(community.totalCharacters || 0)} personagens${updated ? ` • ${updated}` : ""}`;
+          } else {
+            communityMeta.textContent = "API indisponível";
+          }
+        }
+
+        if (communityEl) {
+          if (!community.available) {
+            communityEl.innerHTML = `<div class="empty-state">Não foi possível carregar a comunidade in-game: ${escapeHtml(community.error || "erro desconhecido")}</div>`;
+          } else {
+            const rows = [
+              ["Guildas", n((community.guilds || []).length)],
+              ["Personagens nas guildas", n(community.totalCharacters)],
+              ["Nomes únicos", n(community.uniqueNames)],
+              ["Personagens além dos nomes únicos", n(community.duplicateCharacters)],
+              ["Nomes repetidos", n(community.repeatedNames)],
+              ["Nomes em mais de uma guilda", n(community.crossGuildNames)],
+              ["Nível médio", n(community.avgLevel)],
+              ["Nível mediano", n(community.medianLevel)],
+              ["Personagens nível 60", n(community.level60)],
+              [
+                "Níveis 21–50",
+                `${n(community.midLevel?.count || 0)} (${n(community.midLevel?.percent || 0)}%)`
+              ],
+              [
+                "Níveis 51–60",
+                `${n(community.highLevel?.count || 0)} (${n(community.highLevel?.percent || 0)}%)`
+              ],
+              ["Liderança (rank 0–1)", n(community.leadership)]
+            ].map(
+              ([label, value]) =>
+                `<tr><td class="strong">${escapeHtml(label)}</td><td class="num">${value}</td></tr>`
+            );
+            communityEl.innerHTML = simpleTable(["Métrica", "Valor"], rows);
+          }
+        }
+
+        if (digitalEl) {
+          const rows = [
+            ["Online no Discord", discord.available ? n(discord.online) : "indisponível", "Discord"],
+            ["Streams ao vivo", twitchData.available ? n(twitchData.liveStreams) : "indisponível", "Twitch"],
+            ["Espectadores simultâneos", twitchData.available ? n(twitchData.totalViewers) : "indisponível", "Twitch"],
+            ["Usuários cadastrados no site", site.available ? n(site.totalUsers) : "indisponível", "Site"],
+            ["Contas verificadas", site.available ? n(site.verifiedUsers) : "indisponível", "Site"],
+            ["Novos usuários em 30 dias", site.available ? n(site.newUsers30d) : "indisponível", "Site"],
+            ["Personagens cadastrados no site", site.available ? n(site.totalCharacters) : "indisponível", "Site"],
+            ["Inscrições CORE", site.available ? n(site.totalCoreApplications) : "indisponível", "Site"],
+            ["Aventuras publicadas", site.available ? n(site.totalAdventures) : "indisponível", "Site"]
+          ];
+
+          for (const stream of (twitchData.topStreams || []).slice(0, 5)) {
+            rows.push([
+              `Streamer — ${stream.displayName || stream.login}`,
+              `${n(stream.viewers)} espectadores`,
+              "Twitch"
+            ]);
+          }
+
+          const rowHtml = rows.map(
+            ([label, value, source]) =>
+              `<tr><td class="strong">${escapeHtml(label)}</td><td class="num">${escapeHtml(value)}</td><td>${escapeHtml(source)}</td></tr>`
+          );
+          digitalEl.innerHTML = simpleTable(["Métrica", "Valor", "Fonte"], rowHtml);
+        }
+
+        if (guildsEl) {
+          const rows = (community.guilds || []).map(
+            (guild) => `
+              <tr>
+                <td class="strong">${escapeHtml(guild.name)}</td>
+                <td class="num">${n(guild.characters)}</td>
+                <td class="num">${n(guild.uniqueNames)}</td>
+                <td class="num">${n(guild.avgLevel)}</td>
+                <td class="num">${n(guild.level60)}</td>
+              </tr>
+            `
+          );
+          guildsEl.innerHTML = simpleTable(
+            ["Guilda", "Personagens", "Nomes únicos", "Nível médio", "Nível 60"],
+            rows
+          );
+        }
+
+        const duplicates = community.duplicates || [];
+        if (duplicatesMeta) {
+          duplicatesMeta.textContent = duplicates.length
+            ? `${n(community.repeatedNames != null ? community.repeatedNames : duplicates.length)} nomes repetidos • ${n(community.crossGuildNames || 0)} entre guildas`
+            : "nenhum nome completo repetido";
+        }
+        if (duplicatesEl) {
+          const rows = duplicates.slice(0, 25).map(
+            (duplicate) => `
+              <tr>
+                <td class="strong">${escapeHtml(duplicate.name)}</td>
+                <td class="num">${n(duplicate.count)}</td>
+                <td>${(duplicate.guilds || []).map((guild) => escapeHtml(guild)).join(" • ")}</td>
+              </tr>
+            `
+          );
+          duplicatesEl.innerHTML = rows.length
+            ? simpleTable(["Personagem", "Vezes", "Guildas"], rows)
+            : '<div class="empty-state">Nenhum nome completo repetido entre as divisões.</div>';
+          if (duplicates.length > 25) {
+            duplicatesEl.innerHTML += `<p class="admin-card-meta" style="margin-top: 8px;">Mostrando 25 de ${n(duplicates.length)} nomes repetidos. O CSV de membros das guildas contém todos.</p>`;
+          }
+        }
+
+        if (classesEl) {
+          const rows = (community.byClass || []).map(
+            (row) => `
+              <tr>
+                <td class="strong" style="color:${classColor(row.class_name)}">${escapeHtml(row.class_name)}</td>
+                <td class="num">${n(row.count)}</td>
+                <td class="num">${n(row.avg_level)}</td>
+                <td class="num">${n(row.max_level)}</td>
+              </tr>
+            `
+          );
+          classesEl.innerHTML = simpleTable(
+            ["Classe", "Personagens", "Nível médio", "Nível máximo"],
+            rows
+          );
+        }
+
+        if (racesEl) {
+          const rows = (community.byRace || []).map(
+            (row) => `<tr><td class="strong">${escapeHtml(row.race)}</td><td class="num">${n(row.count)}</td></tr>`
+          );
+          racesEl.innerHTML = simpleTable(["Raça", "Personagens"], rows);
+        }
+
+        if (limitationsEl) {
+          const limitations = data.limitations || [];
+          limitationsEl.innerHTML = limitations.length
+            ? `<ul style="margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 13px; line-height: 1.7;">${limitations
+                .map((item) => `<li>${escapeHtml(item)}</li>`)
+                .join("")}</ul>`
+            : '<div class="empty-state">Sem observações.</div>';
+        }
+
+        renderSponsorFunnel(community);
+        renderSponsorshipCharts();
+      }
+
+      function setSponsorChartState(canvasId, emptyId, hasData, message) {
+        const canvas = document.getElementById(canvasId);
+        const empty = document.getElementById(emptyId);
+        if (!canvas || !empty) return null;
+
+        if (!hasData || typeof Chart === "undefined") {
+          canvas.hidden = true;
+          canvas.style.display = "none";
+          empty.hidden = false;
+          empty.textContent = !hasData
+            ? message || "Sem dados no período."
+            : "Gráfico indisponível (Chart.js não carregou).";
+          return null;
+        }
+
+        canvas.hidden = false;
+        canvas.style.display = "block";
+        empty.hidden = true;
+        empty.textContent = "";
+        return canvas;
+      }
+
+      function sponsorChartScales() {
+        return {
+          x: {
+            ticks: { color: "#b9a99b", font: { size: 11 } },
+            grid: { color: "rgba(255,255,255,0.05)" }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: "#b9a99b", font: { size: 11 } },
+            grid: { color: "rgba(255,255,255,0.05)" }
+          }
+        };
+      }
+
+      function renderSponsorshipCharts() {
+        const data = state.sponsorshipReport;
+        if (!data) return;
+
+        const community = data.community || {};
+        const history = data.twitchHistory || {};
+        const levels = community.byLevel || [];
+        const guilds = community.guilds || [];
+        const daily = history.daily || [];
+        const hourly = history.byHour || [];
+
+        const levelsMeta = $("#sponsor-levels-meta");
+        if (levelsMeta) {
+          const mid = community.midLevel || { count: 0, percent: 0 };
+          const high = community.highLevel || { count: 0, percent: 0 };
+          levelsMeta.textContent = `${n(mid.count)} entre 21–50 (${n(mid.percent)}%) • ${n(high.count)} entre 51–60 (${n(high.percent)}%)`;
+        }
+
+        const guildsMeta = $("#sponsor-guilds-meta");
+        if (guildsMeta) {
+          guildsMeta.textContent = `${n(guilds.length)} divisões • ${n(community.totalCharacters || 0)} personagens`;
+        }
+
+        const twitchMeta = $("#sponsor-twitch-meta");
+        if (twitchMeta) {
+          const periodText = history.days === "all" ? "todo o histórico" : `${n(history.days)} dias`;
+          twitchMeta.textContent = history.totals && history.totals.captures
+            ? `${periodText} • ${n(history.totals.captures)} capturas`
+            : "aguardando as primeiras coletas";
+        }
+
+        const primeMeta = $("#sponsor-prime-time-meta");
+        if (primeMeta) {
+          primeMeta.textContent = `média por hora • ${history.timezone || "America/Sao_Paulo"}`;
+        }
+
+        destroyChart("sponsorLevels");
+        const levelsCanvas = setSponsorChartState(
+          "chart-sponsor-levels",
+          "chart-sponsor-levels-empty",
+          levels.length > 0,
+          "Sem dados de faixa de nível."
+        );
+        if (levelsCanvas) {
+          state.charts.sponsorLevels = new Chart(levelsCanvas.getContext("2d"), {
+            type: "bar",
+            data: {
+              labels: levels.map((row) => row.bracket),
+              datasets: [{
+                label: "Personagens",
+                data: levels.map((row) => row.count),
+                backgroundColor: "rgba(247, 193, 77, 0.75)",
+                borderRadius: 5,
+                maxBarThickness: 42
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: sponsorChartScales()
+            }
+          });
+        }
+
+        destroyChart("sponsorGuilds");
+        const guildsCanvas = setSponsorChartState(
+          "chart-sponsor-guilds",
+          "chart-sponsor-guilds-empty",
+          guilds.length > 0,
+          "Sem dados das divisões."
+        );
+        if (guildsCanvas) {
+          state.charts.sponsorGuilds = new Chart(guildsCanvas.getContext("2d"), {
+            type: "bar",
+            data: {
+              labels: guilds.map((guild) => guild.name || guild.slug),
+              datasets: [{
+                label: "Personagens",
+                data: guilds.map((guild) => guild.characters),
+                backgroundColor: [
+                  "rgba(196, 30, 58, 0.8)",
+                  "rgba(79, 107, 138, 0.85)",
+                  "rgba(255, 125, 10, 0.8)"
+                ],
+                borderRadius: 5,
+                maxBarThickness: 56
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: sponsorChartScales()
+            }
+          });
+        }
+
+        destroyChart("sponsorTwitch");
+        const twitchCanvas = setSponsorChartState(
+          "chart-sponsor-twitch",
+          "chart-sponsor-twitch-empty",
+          daily.length > 0,
+          "O histórico de lives começou agora. Aguarde algumas coletas para ver a tendência."
+        );
+        if (twitchCanvas) {
+          state.charts.sponsorTwitch = new Chart(twitchCanvas.getContext("2d"), {
+            type: "line",
+            data: {
+              labels: daily.map((day) => {
+                const date = new Date(`${day.day}T12:00:00`);
+                return Number.isNaN(date.getTime())
+                  ? day.day
+                  : date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+              }),
+              datasets: [
+                {
+                  label: "Pico",
+                  data: daily.map((day) => day.peakViewers),
+                  borderColor: "#f7c14d",
+                  backgroundColor: "rgba(247, 193, 77, 0.15)",
+                  tension: 0.3,
+                  pointRadius: 3
+                },
+                {
+                  label: "Média",
+                  data: daily.map((day) => day.avgViewers),
+                  borderColor: "#c41e3a",
+                  backgroundColor: "rgba(196, 30, 58, 0.12)",
+                  tension: 0.3,
+                  pointRadius: 3
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { labels: { color: "#b9a99b", boxWidth: 12, font: { size: 11 } } }
+              },
+              scales: sponsorChartScales()
+            }
+          });
+        }
+
+        destroyChart("sponsorPrimeTime");
+        const primeCanvas = setSponsorChartState(
+          "chart-sponsor-prime-time",
+          "chart-sponsor-prime-time-empty",
+          hourly.length > 0,
+          "Ainda não há amostras suficientes para identificar o horário nobre."
+        );
+        if (primeCanvas) {
+          state.charts.sponsorPrimeTime = new Chart(primeCanvas.getContext("2d"), {
+            type: "bar",
+            data: {
+              labels: hourly.map((row) => `${row.hour}h`),
+              datasets: [{
+                label: "Média de espectadores",
+                data: hourly.map((row) => row.avgViewers),
+                backgroundColor: "rgba(196, 30, 58, 0.75)",
+                borderRadius: 5,
+                maxBarThickness: 28
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: sponsorChartScales()
+            }
+          });
+        }
+      }
+
+      function renderSponsorFunnel(community) {
+        const el = $("#sponsor-funnel");
+        if (!el) return;
+
+        const total = Number(community.totalCharacters) || 0;
+        const unique = Number(community.uniqueNames) || 0;
+        const uniquePct = total ? Math.round((unique / total) * 1000) / 10 : 0;
+
+        el.innerHTML = `
+          <div class="sponsor-funnel">
+            <div class="sponsor-funnel-step" style="--funnel-width: 100%;">
+              <span>Personagens registrados</span>
+              <strong>${n(total)}</strong>
+              <small>Battle.net</small>
+            </div>
+            <div class="sponsor-funnel-step" style="--funnel-width: ${uniquePct}%;">
+              <span>Nomes únicos</span>
+              <strong>${n(unique)}</strong>
+              <small>${n(uniquePct)}% do total</small>
+            </div>
+            <div class="sponsor-funnel-step pending" style="--funnel-width: 20%;">
+              <span>Ativos nos últimos 30 dias</span>
+              <strong>a medir</strong>
+              <small>Discord / jogo</small>
+            </div>
+          </div>
+          <p class="sponsor-funnel-note">
+            Nomes únicos não equivalem a pessoas únicas: uma mesma pessoa pode ter personagens com nomes diferentes.
+            A etapa de ativos depende de integração com Discord/jogo e ainda não é coletada.
+          </p>
+        `;
+      }
+
+      /* ── HISTÓRICO DE LIVES ─────────────────────────────── */
+
+      async function loadLivesReport(force) {
+        if (state.livesLoaded && !force) {
+          renderLivesReport();
+          return;
+        }
+        if (livesLoading) return livesLoading;
+
+        const kpisEl = $("#lives-kpis");
+        if (kpisEl) {
+          kpisEl.innerHTML = '<div class="loading-state">Carregando histórico de lives...</div>';
+        }
+
+        livesLoading = (async () => {
+          try {
+            state.livesReport = await api(
+              `/api/admin/reports/twitch?days=${encodeURIComponent(state.livesDays)}`
+            );
+            state.livesLoaded = true;
+            renderLivesReport();
+          } catch (e) {
+            state.livesReport = {
+              available: false,
+              error: e.message,
+              days: state.livesDays,
+              intervalMinutes: 10,
+              totals: {},
+              streamers: [],
+              daily: []
+            };
+            state.livesLoaded = false;
+            renderLivesReport();
+          } finally {
+            livesLoading = null;
+          }
+        })();
+
+        return livesLoading;
+      }
+
+      function renderLivesReport() {
+        const data = state.livesReport;
+        if (!data) return;
+
+        const totals = data.totals || {};
+        const hasData = !!data.available;
+        const kpisEl = $("#lives-kpis");
+        const metaEl = $("#lives-meta");
+        const streamersEl = $("#lives-streamers");
+        const dailyEl = $("#lives-daily");
+        const streamersMeta = $("#lives-streamers-meta");
+        const noteEl = $("#lives-collector-note");
+
+        if (kpisEl) {
+          kpisEl.innerHTML = [
+            kpiCard(
+              "fa-solid fa-user",
+              "Streamers únicos",
+              hasData ? n(totals.streamers) : "—",
+              hasData ? "no período" : "sem dados no período"
+            ),
+            kpiCard(
+              "fa-solid fa-eye",
+              "Pico de espectadores",
+              hasData ? n(totals.peakViewers) : "—",
+              "simultâneos por captura"
+            ),
+            kpiCard(
+              "fa-solid fa-chart-line",
+              "Média de espectadores",
+              hasData ? n(totals.avgViewers) : "—",
+              "por captura"
+            ),
+            kpiCard(
+              "fa-solid fa-clock",
+              "Horas de live",
+              hasData ? n(totals.hoursLive) : "—",
+              "estimadas pelas amostras"
+            ),
+            kpiCard(
+              "fa-solid fa-headset",
+              "Horas de audiência",
+              hasData ? n(totals.viewerHours) : "—",
+              "espectador × hora"
+            ),
+            kpiCard(
+              "fa-solid fa-camera",
+              "Capturas",
+              hasData ? n(totals.captures) : "—",
+              `${n(data.intervalMinutes)} min entre amostras`
+            )
+          ].join("");
+        }
+
+        if (noteEl) {
+          noteEl.textContent = `O servidor grava um snapshot das lives da guilda a cada ${n(data.intervalMinutes)} minutos. As médias, picos e horas de live são calculados a partir dessas amostras. Use “Coletar agora” para registrar um ponto imediatamente.`;
+        }
+
+        if (metaEl) {
+          const periodText = data.days === "all" ? "Todo o histórico" : `${n(data.days)} dias`;
+          if (data.error) {
+            metaEl.textContent = `Erro ao carregar o histórico: ${data.error}`;
+          } else if (hasData) {
+            metaEl.textContent = `${periodText} • ${n(totals.captures)} capturas • primeira em ${fmtDateTime(totals.firstCapture)} • última em ${fmtDateTime(totals.lastCapture)}`;
+          } else {
+            metaEl.textContent = `${periodText} • nenhuma coleta registrada ainda. O coletor roda a cada ${n(data.intervalMinutes)} minutos.`;
+          }
+        }
+
+        if (streamersMeta) {
+          streamersMeta.textContent = hasData
+            ? `${n((data.streamers || []).length)} streamers • pico / média / horas`
+            : "pico / média / horas";
+        }
+
+        if (streamersEl) {
+          const rows = (data.streamers || []).map(
+            (streamer) => `
+              <tr>
+                <td class="strong">${escapeHtml(streamer.name || streamer.login)}</td>
+                <td class="num">${n(streamer.samples)}</td>
+                <td class="num">${n(streamer.peakViewers)}</td>
+                <td class="num">${n(streamer.avgViewers)}</td>
+                <td class="num">${n(streamer.hoursLive)}</td>
+                <td class="muted">${escapeHtml(fmtDateTime(streamer.lastSeen))}</td>
+              </tr>
+            `
+          );
+          streamersEl.innerHTML = rows.length
+            ? simpleTable(["Streamer", "Amostras", "Pico", "Média", "Horas", "Último"], rows)
+            : '<div class="empty-state">Ainda não há amostras no período. Use “Coletar agora” ou aguarde o coletor.</div>';
+        }
+
+        if (dailyEl) {
+          const rows = (data.daily || []).map((day) => {
+            const label = day.day
+              ? new Date(`${day.day}T12:00:00`).toLocaleDateString("pt-BR")
+              : "—";
+            return `
+              <tr>
+                <td class="strong">${escapeHtml(label)}</td>
+                <td class="num">${n(day.peakViewers)}</td>
+                <td class="num">${n(day.avgViewers)}</td>
+                <td class="num">${n(day.streamers)}</td>
+                <td class="num">${n(day.captures)}</td>
+              </tr>
+            `;
+          });
+          dailyEl.innerHTML = rows.length
+            ? simpleTable(["Dia", "Pico", "Média", "Streamers", "Capturas"], rows)
+            : '<div class="empty-state">Ainda não há histórico diário no período.</div>';
+        }
+      }
+
+      async function collectLivesNow() {
+        const button = $("#lives-collect");
+        if (button) button.disabled = true;
+        try {
+          const result = await api("/api/admin/reports/twitch/collect", { method: "POST" });
+          if (result.skipped) {
+            showAlert("Já existe uma coleta de lives em andamento. Aguarde alguns segundos.");
+          } else {
+            showAlert(
+              `Snapshot registrado: ${n(result.streams)} lives e ${n(result.viewers)} espectadores.`
+            );
+          }
+          state.livesLoaded = false;
+          await loadLivesReport(true);
+        } catch (e) {
+          showAlert(e.message);
+        } finally {
+          if (button) button.disabled = false;
+        }
       }
 
       /* ── PLAYERS ─────────────────────────────────────────── */
@@ -1172,7 +2290,8 @@
       /* ── REPORTS ─────────────────────────────────────────── */
 
       async function downloadReport(type) {
-        const res = await fetch(`/api/admin/reports/${encodeURIComponent(type)}.csv`, { credentials: "same-origin" });
+        const query = type === "twitch" ? `?days=${encodeURIComponent(state.livesDays)}` : "";
+        const res = await fetch(`/api/admin/reports/${encodeURIComponent(type)}.csv${query}`, { credentials: "same-origin" });
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           throw new Error(data.error || "Não foi possível gerar o relatório.");
@@ -1182,6 +2301,27 @@
         const a = document.createElement("a");
         a.href = url;
         a.download = `brazug-${type}-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      async function downloadSponsorshipPdf(period) {
+        const days = String(period || "30");
+        const res = await fetch(`/api/admin/reports/sponsorship.pdf?days=${encodeURIComponent(days)}`, {
+          credentials: "same-origin"
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || "Não foi possível gerar o PDF.");
+        }
+
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `brazug-patrocinio-${days === "all" ? "sempre" : days + "d"}-${new Date().toISOString().slice(0, 10)}.pdf`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1201,6 +2341,16 @@
 
       $("#btn-refresh").addEventListener("click", () => {
         refreshCurrent().catch((e) => showAlert(e.message));
+      });
+
+      $("#lives-collect").addEventListener("click", () => {
+        collectLivesNow();
+      });
+
+      $("#lives-period").addEventListener("change", (event) => {
+        state.livesDays = Number(event.target.value) || 30;
+        state.livesLoaded = false;
+        loadLivesReport(true).catch((e) => showAlert(e.message));
       });
 
       document.addEventListener("click", (event) => {
@@ -1226,6 +2376,12 @@
         const reportBtn = event.target.closest("[data-report]");
         if (reportBtn) {
           downloadReport(reportBtn.dataset.report).catch((e) => showAlert(e.message));
+          return;
+        }
+
+        const pdfBtn = event.target.closest("[data-report-pdf]");
+        if (pdfBtn) {
+          downloadSponsorshipPdf(pdfBtn.dataset.reportPdf).catch((e) => showAlert(e.message));
           return;
         }
 

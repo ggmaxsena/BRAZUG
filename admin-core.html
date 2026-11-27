@@ -124,6 +124,88 @@
       cursor: pointer;
     }
     .empty-state { text-align: center; color: #666; padding: 50px; }
+
+    /* ── Escalados e calendário ── */
+    .raid-admin { display: grid; gap: 14px; }
+    .raid-admin-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .raid-admin h3 { margin: 0; color: var(--gold); font-family: 'Cinzel', serif; font-size: 20px; }
+    .raid-admin h4 { margin: 4px 0; color: var(--gold); font-family: 'Cinzel', serif; font-size: 14px; }
+    .raid-admin label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .raid-admin select,
+    .raid-admin input {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .raid-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+    .raid-admin button {
+      padding: 8px 12px;
+      background: var(--horde-red);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+    }
+    .raid-admin button.ghost { background: rgba(0,0,0,0.4); border-color: var(--border); color: var(--text); }
+    .raid-admin-msg { min-height: 18px; font-size: 12px; color: var(--gold); }
+    .raid-admin-msg.error { color: #ff8a8a; }
+    .raid-roster-admin { display: flex; flex-direction: column; gap: 6px; }
+    .raid-roster-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(0,0,0,0.25);
+      font-size: 12px;
+    }
+    .raid-roster-row small { color: var(--text-muted); }
+    .raid-roster-row button { padding: 4px 9px; background: rgba(196,30,58,0.2); border-color: var(--border); }
+    .raid-dates { display: flex; flex-wrap: wrap; gap: 6px; }
+    .raid-date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .raid-date-chip button { padding: 0 4px; background: none; border: none; color: #ff8a8a; font-size: 13px; }
+    table.admin-calendar { border-collapse: collapse; width: 100%; font-size: 12px; }
+    table.admin-calendar th,
+    table.admin-calendar td { border: 1px solid var(--border); padding: 5px 7px; text-align: center; }
+    table.admin-calendar th { background: rgba(0,0,0,0.45); color: var(--gold); font-size: 11px; }
+    table.admin-calendar td.cal-member { text-align: left; white-space: nowrap; }
+    table.admin-calendar td.cal-cell { cursor: pointer; min-width: 36px; }
+    table.admin-calendar td.cal-cell:hover { outline: 1px solid var(--gold); }
+    table.admin-calendar td.cal-state-g { background: rgba(46, 204, 113, 0.28); color: #9ff0bf; }
+    table.admin-calendar td.cal-state-r { background: rgba(231, 76, 60, 0.28); color: #ffb3ab; }
+    table.admin-calendar td.cal-state-o { background: rgba(230, 126, 34, 0.28); color: #ffc999; }
+    table.admin-calendar td.cal-state-y { background: rgba(241, 196, 15, 0.28); color: #ffe98a; }
+    table.admin-calendar td.cal-state-empty { color: #555; }
+    .raid-admin-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--text-muted); }
+    .raid-admin-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .raid-admin-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .raid-admin-legend i.cal-state-g { background: rgba(46, 204, 113, 0.7); }
+    .raid-admin-legend i.cal-state-r { background: rgba(231, 76, 60, 0.7); }
+    .raid-admin-legend i.cal-state-o { background: rgba(230, 126, 34, 0.7); }
+    .raid-admin-legend i.cal-state-y { background: rgba(241, 196, 15, 0.7); }
   </style>
 </head>
 <body>
@@ -164,6 +246,26 @@
         <button type="submit" class="full">Salvar página do CORE</button>
         <div id="core-page-msg" class="core-page-msg full"></div>
       </form>
+    </div>
+
+    <div class="app-card">
+      <div class="app-card-header">
+        <span class="app-core-name">Escalados e calendário</span>
+        <span class="app-date">Raid Leader / Staff</span>
+      </div>
+      <div class="raid-admin">
+        <div class="raid-admin-top">
+          <label>CORE
+            <select id="raid-core-select"></select>
+          </label>
+          <label>Raid
+            <select id="raid-select"></select>
+          </label>
+        </div>
+        <div id="raid-admin-body">
+          <div class="empty-state">Carregando raids…</div>
+        </div>
+      </div>
     </div>
 
     <h2 class="core-admin-title" style="font-size: 24px; margin-top: 30px;">Inscrições recebidas</h2>
@@ -217,16 +319,37 @@
       let corePages = [];
       let corePagesById = {};
 
+      const raidCoreSelect = document.getElementById("raid-core-select");
+      const raidSelect = document.getElementById("raid-select");
+      const raidAdminBody = document.getElementById("raid-admin-body");
+      let raidCorePages = [];
+      let raidAdminCore = null;
+      let raidAdminRaidId = null;
+      let raidAdminData = { schedules: [], roster: [], dates: [], presence: [] };
+
       function escapeHtml(s) {
         const d = document.createElement("div");
         d.textContent = s == null ? "" : String(s);
         return d.innerHTML;
       }
 
-      function formatAnswer(value) {
-        if (Array.isArray(value)) return value.join(", ");
-        if (value === null || value === undefined || value === "") return "—";
+      function formatAnswerValue(question, value) {
+        if (question && Array.isArray(question.options)) {
+          const found = question.options.map(opt => {
+            if (opt && typeof opt === "object") {
+              return { value: String(opt.value), label: String(opt.label != null ? opt.label : opt.value) };
+            }
+            return { value: String(opt), label: String(opt) };
+          }).find(opt => opt.value === String(value));
+          if (found) return found.label;
+        }
         return String(value);
+      }
+
+      function formatAnswer(value, question) {
+        if (Array.isArray(value)) return value.map(item => formatAnswerValue(question, item)).join(", ") || "—";
+        if (value === null || value === undefined || value === "") return "—";
+        return formatAnswerValue(question, value);
       }
 
       function renderApplications(apps) {
@@ -237,11 +360,18 @@
 
         listEl.innerHTML = apps.map(app => {
           const answers = app.answers || {};
-          const answerRows = Object.entries(answers).map(([key, val]) => `
-            <div class="app-answer">
-              <strong>${escapeHtml(key)}:</strong> <span class="ans-val">${escapeHtml(formatAnswer(val))}</span>
-            </div>
-          `).join('');
+          const core = corePages.find(item => item.id === app.core_id) ||
+            (window.BRAZUG_CORES || []).find(item => item.id === app.core_id);
+          const questions = (core && core.questions) || [];
+          const answerRows = Object.entries(answers).map(([key, val]) => {
+            const question = questions.find(item => item.id === key);
+            return `
+              <div class="app-answer">
+                <strong>${escapeHtml(question ? question.label.replace(/:\s*$/, "") : key)}:</strong>
+                <span class="ans-val">${escapeHtml(formatAnswer(val, question))}</span>
+              </div>
+            `;
+          }).join('');
 
           return `
             <div class="app-card" data-id="${app.id}">
@@ -312,10 +442,393 @@
 
           if (corePages.length) fillCoreForm(corePageSelect.value);
           else corePageMsg.textContent = "Nenhum CORE vinculado ao seu usuário.";
+
+          setupRaidAdmin();
         } catch (e) {
           corePageMsg.textContent = "Erro: " + e.message;
         }
       }
+
+      function adminClassLabel(core, classId) {
+        if (!classId) return "";
+        const classes = (core && core.classes) || window.CORE_CLASSES || [];
+        const found = classes.find(cls => String(cls.id) === String(classId) || cls.name === classId);
+        return found ? found.name : String(classId);
+      }
+
+      function adminNameKey(name) {
+        return String(name || "").trim().toLowerCase().replace(/-\s*.*$/, "").replace(/\s+/g, "");
+      }
+
+      function adminRaidMessage(text, isError) {
+        const el = document.getElementById("raid-admin-msg");
+        if (!el) return;
+        el.textContent = text || "";
+        el.className = "raid-admin-msg" + (isError ? " error" : "");
+      }
+
+      function setupRaidAdmin() {
+        raidCorePages = corePages.filter(core => Array.isArray(core.raids) && core.raids.length);
+
+        if (!raidCorePages.length) {
+          raidAdminCore = null;
+          raidAdminRaidId = null;
+          raidCoreSelect.innerHTML = '<option value="">Nenhum CORE com raids</option>';
+          raidSelect.innerHTML = "";
+          raidAdminBody.innerHTML = '<div class="empty-state">Nenhum CORE com raids disponível para o seu usuário.</div>';
+          return;
+        }
+
+        const keepCore = raidAdminCore && raidCorePages.some(core => core.id === raidAdminCore.id)
+          ? raidAdminCore.id
+          : raidCorePages[0].id;
+
+        raidCoreSelect.innerHTML = raidCorePages
+          .map(core => `<option value="${escapeHtml(core.id)}">${escapeHtml(core.name)}</option>`)
+          .join("");
+        raidCoreSelect.value = keepCore;
+        setupRaidAdminOptions();
+      }
+
+      function setupRaidAdminOptions() {
+        const core = raidCorePages.find(item => item.id === raidCoreSelect.value) || null;
+        raidAdminCore = core;
+
+        if (!core) {
+          raidAdminRaidId = null;
+          raidSelect.innerHTML = "";
+          raidAdminBody.innerHTML = '<div class="empty-state">Selecione um CORE com raids.</div>';
+          return;
+        }
+
+        raidSelect.innerHTML = core.raids
+          .map(raid => `<option value="${raid.id}">${escapeHtml(raid.name)}</option>`)
+          .join("");
+
+        const keepRaid = raidAdminRaidId && core.raids.some(raid => Number(raid.id) === Number(raidAdminRaidId))
+          ? raidAdminRaidId
+          : core.raids[0].id;
+
+        raidAdminRaidId = Number(keepRaid);
+        raidSelect.value = String(raidAdminRaidId);
+        loadRaidAdmin();
+      }
+
+      async function loadRaidAdmin() {
+        if (!raidAdminCore || !raidAdminRaidId) return;
+        raidAdminBody.innerHTML = '<div class="empty-state">Carregando escalados e calendário…</div>';
+
+        try {
+          const res = await fetch(`/api/core/raids/${encodeURIComponent(raidAdminCore.id)}`);
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Erro ao carregar escalados");
+
+          raidAdminData = {
+            schedules: data.schedules || [],
+            roster: data.roster || [],
+            dates: data.dates || [],
+            presence: data.presence || []
+          };
+          renderRaidAdmin();
+        } catch (e) {
+          raidAdminBody.innerHTML = `<div class="empty-state">Erro: ${escapeHtml(e.message)}</div>`;
+        }
+      }
+
+      function renderAdminCalendar(core, roster, dates, presence) {
+        if (!dates.length) {
+          return '<div class="empty-state" style="padding: 18px;">Abra pelo menos uma data para registrar presença.</div>';
+        }
+
+        const presenceMap = new Map();
+        for (const row of presence) {
+          presenceMap.set(adminNameKey(row.memberName) + "|" + row.date, row.state);
+        }
+
+        const membersByKey = new Map();
+        for (const member of roster) {
+          membersByKey.set(adminNameKey(member.name), {
+            name: member.name,
+            role: member.role || "",
+            spec: member.spec || "",
+            class: member.class || "",
+            active: true
+          });
+        }
+        for (const row of presence) {
+          const key = adminNameKey(row.memberName);
+          if (!membersByKey.has(key)) {
+            membersByKey.set(key, { name: row.memberName, role: "", spec: "", class: "", active: false });
+          }
+        }
+
+        const roleOrder = { Tank: 1, Healer: 2, DPS: 3 };
+        const members = [...membersByKey.values()].sort((a, b) => {
+          if (a.active !== b.active) return a.active ? -1 : 1;
+          const diff = (roleOrder[a.role] || 9) - (roleOrder[b.role] || 9);
+          if (diff) return diff;
+          return a.name.localeCompare(b.name, "pt-BR");
+        });
+
+        const symbols = { g: "✓", r: "✗", o: "J", y: "!" };
+        const header = `<tr><th style="text-align:left;">Jogador</th>${dates
+          .map(date => `<th>${escapeHtml(date.slice(8, 10) + "/" + date.slice(5, 7))}</th>`)
+          .join("")}</tr>`;
+
+        const rows = members.map(member => {
+          const key = adminNameKey(member.name);
+          const cells = dates.map(date => {
+            const state = presenceMap.get(key + "|" + date) || "";
+            return `<td class="cal-cell cal-state-${state || "empty"}" data-member="${escapeHtml(member.name)}" data-date="${escapeHtml(date)}" data-state="${escapeHtml(state)}" title="Clique para alternar">${symbols[state] || "–"}</td>`;
+          }).join("");
+
+          const extra = [member.role, member.spec, adminClassLabel(core, member.class)].filter(Boolean).join(" • ");
+          return `<tr>
+            <td class="cal-member">${escapeHtml(member.name)}${member.active ? "" : " <small>(ex)</small>"}${extra ? `<br><small>${escapeHtml(extra)}</small>` : ""}</td>
+            ${cells}
+          </tr>`;
+        }).join("");
+
+        return `
+          <div style="overflow-x: auto;">
+            <table class="admin-calendar">
+              <thead>${header}</thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+          <div class="raid-admin-legend" style="margin-top: 8px;">
+            <span><i class="cal-state-g"></i>Presente</span>
+            <span><i class="cal-state-r"></i>Ausente</span>
+            <span><i class="cal-state-o"></i>Justificada</span>
+            <span><i class="cal-state-y"></i>Advertência</span>
+          </div>
+        `;
+      }
+
+      function renderRaidAdmin() {
+        const core = raidAdminCore;
+        if (!core) return;
+        const raid = core.raids.find(item => Number(item.id) === Number(raidAdminRaidId));
+        if (!raid) return;
+
+        const schedule = raidAdminData.schedules.find(item => Number(item.raidId) === Number(raid.id)) || {};
+        const roster = raidAdminData.roster.filter(item => Number(item.raidId) === Number(raid.id));
+        const dates = raidAdminData.dates
+          .filter(item => Number(item.raidId) === Number(raid.id))
+          .map(item => item.date)
+          .sort();
+        const presence = raidAdminData.presence.filter(item => Number(item.raidId) === Number(raid.id));
+        const classes = core.classes || window.CORE_CLASSES || [];
+        const roles = ["Tank", "Healer", "DPS"];
+
+        const rosterHtml = roster.length
+          ? roster
+              .slice()
+              .sort((a, b) => {
+                const order = { Tank: 1, Healer: 2, DPS: 3 };
+                const diff = (order[a.role] || 9) - (order[b.role] || 9);
+                return diff || a.name.localeCompare(b.name, "pt-BR");
+              })
+              .map(member => {
+                const extra = [member.role, member.spec, adminClassLabel(core, member.class)].filter(Boolean).join(" • ");
+                return `<div class="raid-roster-row">
+                  <span>${escapeHtml(member.name)}${extra ? ` <small>${escapeHtml(extra)}</small>` : ""}</span>
+                  <button class="ghost" data-member-id="${escapeHtml(member.id)}">Remover</button>
+                </div>`;
+              })
+              .join("")
+          : '<div class="raid-admin-msg">Nenhum escalado nesta raid.</div>';
+
+        const datesHtml = dates.length
+          ? dates.map(date => `<span class="raid-date-chip">${escapeHtml(date.split("-").reverse().join("/"))}<button data-remove-date="${escapeHtml(date)}" title="Remover data">✕</button></span>`).join("")
+          : '<span class="raid-admin-msg">Nenhuma data aberta.</span>';
+
+        raidAdminBody.innerHTML = `
+          <h3>${escapeHtml(raid.name)} <small style="color: var(--text-muted); font-size: 12px;">${escapeHtml(String(raid.size))} jogadores</small></h3>
+
+          <div class="raid-admin-actions">
+            <label>Data da raid<input type="date" id="raid-schedule-date" value="${escapeHtml(schedule.date || "")}"></label>
+            <label>Hora<input type="time" id="raid-schedule-time" value="${escapeHtml(schedule.time || "")}"></label>
+            <label>Descrição<input type="text" id="raid-schedule-label" maxlength="120" value="${escapeHtml(schedule.label || "")}"></label>
+            <button id="raid-save-schedule">Salvar data</button>
+          </div>
+
+          <h4>Adicionar escalado</h4>
+          <div class="raid-admin-actions">
+            <label>Nome<input type="text" id="raid-member-name" maxlength="60" placeholder="Personagem"></label>
+            <label>Classe<select id="raid-member-class">
+              <option value="">—</option>
+              ${classes.map(cls => `<option value="${escapeHtml(cls.id)}">${escapeHtml(cls.name)}</option>`).join("")}
+            </select></label>
+            <label>Especialização<select id="raid-member-spec"><option value="">—</option></select></label>
+            <label>Função<select id="raid-member-role">
+              ${roles.map(role => `<option value="${role}">${role}</option>`).join("")}
+            </select></label>
+            <label>Nível<input type="number" id="raid-member-level" min="1" max="60"></label>
+            <button id="raid-add-member">Adicionar</button>
+          </div>
+          <div class="raid-admin-msg" id="raid-admin-msg"></div>
+
+          <h4>Escalados (${roster.length})</h4>
+          <div class="raid-roster-admin" id="raid-roster-list">${rosterHtml}</div>
+
+          <h4>Datas do calendário</h4>
+          <div class="raid-admin-actions">
+            <label>Nova data<input type="date" id="raid-new-date"></label>
+            <button id="raid-add-date">Abrir data</button>
+          </div>
+          <div class="raid-dates" id="raid-dates-list">${datesHtml}</div>
+
+          <h4>Presença</h4>
+          <div id="raid-admin-calendar">${renderAdminCalendar(core, roster, dates, presence)}</div>
+        `;
+
+        const classSelect = document.getElementById("raid-member-class");
+        const specSelect = document.getElementById("raid-member-spec");
+        const updateSpecs = () => {
+          const cls = classes.find(item => String(item.id) === classSelect.value);
+          const specs = cls && Array.isArray(cls.specs) ? cls.specs : [];
+          specSelect.innerHTML = '<option value="">—</option>' +
+            specs.map(spec => `<option value="${escapeHtml(spec)}">${escapeHtml(spec)}</option>`).join("");
+        };
+        classSelect.addEventListener("change", updateSpecs);
+        updateSpecs();
+
+        document.getElementById("raid-save-schedule").addEventListener("click", async () => {
+          try {
+            const res = await fetch(`/api/core/raids/${encodeURIComponent(core.id)}/${raid.id}/schedule`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+              body: JSON.stringify({
+                date: document.getElementById("raid-schedule-date").value,
+                time: document.getElementById("raid-schedule-time").value,
+                label: document.getElementById("raid-schedule-label").value.trim()
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Erro ao salvar data");
+            await loadRaidAdmin();
+            adminRaidMessage("Data da raid atualizada.");
+          } catch (e) {
+            adminRaidMessage(e.message, true);
+          }
+        });
+
+        document.getElementById("raid-add-member").addEventListener("click", async () => {
+          try {
+            const name = document.getElementById("raid-member-name").value.trim();
+            if (!name) {
+              adminRaidMessage("Informe o nome do personagem.", true);
+              return;
+            }
+            const res = await fetch(`/api/core/raids/${encodeURIComponent(core.id)}/${raid.id}/roster`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+              body: JSON.stringify({
+                name,
+                class: document.getElementById("raid-member-class").value,
+                spec: specSelect.value,
+                role: document.getElementById("raid-member-role").value,
+                level: document.getElementById("raid-member-level").value
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Erro ao adicionar escalado");
+            await loadRaidAdmin();
+            adminRaidMessage("Escalado adicionado.");
+          } catch (e) {
+            adminRaidMessage(e.message, true);
+          }
+        });
+
+        document.getElementById("raid-roster-list").addEventListener("click", async (event) => {
+          const button = event.target.closest("button[data-member-id]");
+          if (!button) return;
+          if (!confirm("Remover este jogador da escala da raid?")) return;
+
+          try {
+            const res = await fetch(`/api/core/raids/${encodeURIComponent(core.id)}/${raid.id}/roster/${encodeURIComponent(button.dataset.memberId)}`, {
+              method: "DELETE",
+              headers: { "Authorization": "Bearer " + token }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Erro ao remover escalado");
+            await loadRaidAdmin();
+            adminRaidMessage("Escalado removido.");
+          } catch (e) {
+            adminRaidMessage(e.message, true);
+          }
+        });
+
+        document.getElementById("raid-add-date").addEventListener("click", async () => {
+          try {
+            const date = document.getElementById("raid-new-date").value;
+            if (!date) {
+              adminRaidMessage("Escolha uma data.", true);
+              return;
+            }
+            const res = await fetch(`/api/core/raids/${encodeURIComponent(core.id)}/${raid.id}/dates`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+              body: JSON.stringify({ date })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Erro ao abrir data");
+            await loadRaidAdmin();
+            adminRaidMessage("Data aberta no calendário.");
+          } catch (e) {
+            adminRaidMessage(e.message, true);
+          }
+        });
+
+        document.getElementById("raid-dates-list").addEventListener("click", async (event) => {
+          const button = event.target.closest("button[data-remove-date]");
+          if (!button) return;
+          if (!confirm("Remover esta data e todas as presenças registradas nela?")) return;
+
+          try {
+            const res = await fetch(`/api/core/raids/${encodeURIComponent(core.id)}/${raid.id}/dates/${encodeURIComponent(button.dataset.removeDate)}`, {
+              method: "DELETE",
+              headers: { "Authorization": "Bearer " + token }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Erro ao remover data");
+            await loadRaidAdmin();
+            adminRaidMessage("Data removida.");
+          } catch (e) {
+            adminRaidMessage(e.message, true);
+          }
+        });
+
+        document.getElementById("raid-admin-calendar").addEventListener("click", async (event) => {
+          const cell = event.target.closest("td.cal-cell");
+          if (!cell) return;
+
+          const order = ["", "g", "r", "o", "y"];
+          const current = cell.dataset.state || "";
+          const next = order[(order.indexOf(current) + 1) % order.length];
+
+          try {
+            const res = await fetch(`/api/core/raids/${encodeURIComponent(core.id)}/${raid.id}/presence`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+              body: JSON.stringify({ date: cell.dataset.date, memberName: cell.dataset.member, state: next })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Erro ao salvar presença");
+            await loadRaidAdmin();
+            adminRaidMessage("Presença atualizada.");
+          } catch (e) {
+            adminRaidMessage(e.message, true);
+          }
+        });
+      }
+
+      raidCoreSelect.addEventListener("change", setupRaidAdminOptions);
+      raidSelect.addEventListener("change", () => {
+        raidAdminRaidId = Number(raidSelect.value);
+        loadRaidAdmin();
+      });
 
       function fillCoreForm(coreId) {
         const core = corePages.find(item => item.id === coreId);

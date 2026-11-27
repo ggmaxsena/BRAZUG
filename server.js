@@ -296,6 +296,14 @@ async function start() {
   } catch (err) {
     console.error(`[STABLE] Warning: Database initialization failed on startup: ${err.message}`);
   }
+
+  if (!/^(0|false|no|off)$/i.test(String(process.env.TWITCH_SNAPSHOT_COLLECTOR || "true"))) {
+    try {
+      twitch.startSnapshotCollector();
+    } catch (err) {
+      console.error(`[STABLE] Warning: Twitch snapshot collector failed to start: ${err.message}`);
+    }
+  }
 }
 
 function loadEnv() {
